@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AU + NZ Job Radar | أرشيف وظائف تدريس الإنجليزية</title>
-<meta name="description" content="استكشف أرشيف إعلانات تدريس الإنجليزية بأستراليا ونيوزيلندا، واحفظ الفرص على جهازك. الرعاية غير مثبتة والبحث ليس مباشرًا.">
+<meta name="description" content="استكشف أرشيف إعلانات تدريس الإنجليزية بأستراليا ونيوزيلندا، واحفظ الفرص على جهازك. نتائج تدقيق السبونسر لكل إعلان مع حدود الأدلة والمواعيد؛ ليست متابعة لحظية.">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="stylesheet" href="./site.css">
 </head>
 <body>
-<div class="top-note" role="status"><span class="mini-dot"></span>أرشيف عام محفوظ — ليس ماسح وظائف مباشرًا ولا يرسل تنبيهات أو طلبات</div>
+<div class="top-note" role="status"><span class="mini-dot"></span>تدقيق أدلة 7 ديسمبر 2026 — الأرشيف ليس فحصًا حيًا، ولا يرسل تنبيهات أو طلبات</div>
 <header class="masthead wrap">
   <div class="brand">
     <div class="logo" aria-hidden="true">◎</div>
@@ -22,7 +22,7 @@
     <div class="hero-copy">
       <div class="eyebrow">✦ ENGLISH TEACHING OPPORTUNITIES</div>
       <h2>ابحث عن فرصة التدريس<br><span>الأنسب لك في أستراليا ونيوزيلندا.</span></h2>
-      <p>استكشف الإعلانات المحفوظة من مصادر عامة، واحتفظ بالفرص الواعدة في قائمة تجهيز شخصية على جهازك. تحقق من الرعاية وتاريخ الإعلان من المصدر الأصلي قبل التقديم.</p>
+      <p>راجع نتائج فحص الرعاية لكل وظيفة، ومواعيد الإغلاق المعلنة، وشرط أهلية المتقدم من الخارج. احفظ الفرص في هذا المتصفح فقط، ثم تحقّق من توافر الوظيفة مباشرة لدى المدرسة قبل التقديم.</p>
       <div class="hero-meta"><span>◷ <b id="snapshot-date">جارٍ قراءة تاريخ الأرشيف</b></span><span>◎ لا توجد رعاية فردية مؤكدة في هذه اللقطة</span></div>
     </div>
     <div class="hero-visual" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><span class="radar-center"></span><span class="scan"></span><i class="p p1"></i><i class="p p2"></i><i class="p p3"></i></div>
@@ -33,15 +33,24 @@
     <div class="metric"><span class="metric-label">إعلانات نيوزيلندا</span><strong id="nz-count">—</strong><span>فرص مؤرشفة</span></div>
     <div class="metric metric-highlight"><span class="metric-label">رعاية تأشيرة مثبتة</span><strong id="verified">—</strong><span>تحتاج دليلًا فرديًا من صاحب العمل</span></div>
   </section>
+  <section class="audit-strip" aria-label="نتائج تدقيق أدلة السبونسر">
+    <div><span class="audit-mark">✓</span><b>مراجعة <span id="review-total">—</span> سجلًا</b><small>قراءة مباشرة أو فهرس/بوابة محدودة، والتفصيل داخل كل بطاقة</small></div>
+    <div class="audit-indicators">
+      <span><b id="request-total">—</b> خيار طلب رعاية، وليس موافقة</span>
+      <span><b id="excluded-total">—</b> شرط جنسية/إقامة مستبعد</span>
+      <span><b id="mismatch-total">—</b> وظائف لا تدرج الإنجليزية</span>
+    </div>
+  </section>
   <div class="content-grid">
     <section class="results" aria-label="نتائج وظائف تدريس الإنجليزية">
-      <div class="section-heading"><div><span class="label">THE OPPORTUNITY FEED</span><h2>استكشف الوظائف</h2><p>هذه بيانات أرشيفية؛ بعض الإعلانات قد تكون منتهية.</p></div><span id="results-count" class="results-count">—</span></div>
+      <div class="section-heading"><div><span class="label">THE OPPORTUNITY FEED</span><h2>استكشف الوظائف</h2><p>المواعيد المعلنة والسبونسر يُراجعان منفصلين؛ ظهور الإعلان لا يضمن بقاء الشاغر.</p></div><span id="results-count" class="results-count">—</span></div>
       <div class="filter-card">
         <label class="search-box" for="query"><span aria-hidden="true">⌕</span><input id="query" type="search" autocomplete="off" placeholder="ابحث عن وظيفة أو مدرسة أو جهة توظيف..."></label>
         <div class="filter-row">
           <label>المنطقة<select id="location"><option value="">كل المناطق</option><option value="AU">أستراليا — وطني</option><option value="NSW">نيو ساوث ويلز</option><option value="VIC">فيكتوريا</option><option value="QLD">كوينزلاند</option><option value="SA">جنوب أستراليا</option><option value="WA">أستراليا الغربية</option><option value="NT">الإقليم الشمالي</option><option value="TAS">تسمانيا</option><option value="ACT">كانبرا</option><option value="NZ">نيوزيلندا</option></select></label>
-          <label>الرعاية<select id="sponsor"><option value="">كل الحالات</option><option value="verified">موثقة بدليل فردي</option><option value="conditional">بحاجة إلى تحقق</option><option value="unknown">غير مثبتة</option><option value="excluded">لا تستوفي شرط الرعاية</option></select></label>
-          <label>الترتيب<select id="sort"><option value="new">آخر اكتشاف مسجل</option><option value="az">الوظيفة أبجديًا</option></select></label>
+          <label>الرعاية<select id="sponsor"><option value="">كل الحالات</option><option value="verified">موثقة بدليل فردي</option><option value="conditional">يمكن طلب الرعاية — دون ضمان</option><option value="unknown">غير مثبتة</option><option value="excluded">لا ينطبق شرط الأهلية</option></select></label>
+          <label>مطابقة الإنجليزية<select id="fit"><option value="english_confirmed">إنجليزي مدرج (60)</option><option value="">جميع الوظائف (63)</option><option value="english_not_listed">إنجليزي غير مدرج (3)</option></select></label>
+          <label>الترتيب<select id="sort"><option value="review">الأولوية حسب الدليل والموعد</option><option value="new">آخر اكتشاف مسجل</option><option value="deadline">الموعد المعلن الأقرب</option><option value="az">الوظيفة أبجديًا</option></select></label>
         </div>
       </div>
       <div class="feed-header"><span>الإعلانات <strong id="feed-title-count">—</strong></span><span>افتح الإعلان الأصلي للتحقق من صلاحيته</span></div>
@@ -59,8 +68,11 @@
       <section class="side-panel safety-panel">
         <div class="aside-symbol">✓</div><span class="label">SPONSORSHIP VERIFICATION</span><h2>تحقق قبل التقديم</h2>
         <p>تأكد من قبول المتقدم المقيم خارج أستراليا، ومن تصريح الرعاية للوظيفة نفسها، وشروط التسجيل معلمًا.</p>
-        <div class="safe-row"><span class="status-point"></span>الرعاية في هذه اللقطة بحاجة إلى تدقيق</div>
-        <a class="outline-link" href="https://www.education.sa.gov.au/working-us/international-teachers" target="_blank" rel="noopener noreferrer">مسار المعلمين الدوليين — SA ↗</a>
+        <div class="safe-row"><span class="status-point"></span>0 وظائف مثبتة الرعاية؛ وجود سياسة حكومية لا يثبت موافقة مدرسة فردية.</div>
+        <p class="side-hint">سؤال «هل تحتاج رعاية؟» في TCE5223 يقبل الإفصاح عن الحاجة للرعاية، لكنه ليس وعدًا بإصدارها.</p>
+        <a class="outline-link" href="https://teachintheterritory.nt.gov.au/jobs/apply-overseas" target="_blank" rel="noopener noreferrer">NT — بعض المدارس قد ترعى معلمي الخارج ↗</a>
+        <a class="outline-link" href="https://teach.qld.gov.au/ready-to-apply/eligibility-to-apply/international-teachers" target="_blank" rel="noopener noreferrer">QLD — شروط المعلمين الدوليين ↗</a>
+        <a class="outline-link" href="https://www.immigration.govt.nz/visas/accredited-employer-work-visa/" target="_blank" rel="noopener noreferrer">NZ — شروط تأشيرة AEWV ↗</a>
       </section>
     </aside>
   </div>

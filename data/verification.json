@@ -1,0 +1,29 @@
+{
+  "reviewDate": "2026-12-07",
+  "reviewedRecords": 63,
+  "evidenceBasis": "Role text on publisher website or publicly indexed extract; blocked and limited pages explicitly marked. Employer contact and sponsorship offers not obtained.",
+  "roleSpecificOffshoreSponsorConfirmed": 0,
+  "canRequestSponsorInForm": 1,
+  "explicitCitizenshipOrPRRestriction": 1,
+  "unrelatedQLDRoles": 3,
+  "notEnoughHoursAEWV": 1,
+  "reviewedSourceTypes": {
+    "indexed_only": 22,
+    "platform_listing_read": 18,
+    "publisher_page_read": 13,
+    "board_listing_only": 1,
+    "portal_limited": 9
+  },
+  "qualifications": "Approval of a visa and individual teacher registration remain separate requirements. No school-specific sponsor approval inferred from a policy page.",
+  "policies": {
+    "qld": "https://teach.qld.gov.au/ready-to-apply/eligibility-to-apply/international-teachers",
+    "nsw": "https://education.nsw.gov.au/teach-nsw/become-a-teacher/approval-to-teach/experienced-teachers-from-other-systems-interstate-and-overseas",
+    "wa": "https://www.education.wa.edu.au/teachers-from-overseas",
+    "nt": "https://teachintheterritory.nt.gov.au/jobs/apply-overseas",
+    "nz": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
+  },
+  "liveMonitoring": false,
+  "alertsActive": false,
+  "roleSpecificEvidenceDefinition": "Only employer's exact job-ad statement explicitly allowing and offering visa sponsorship to offshore applicants qualifies. A request option, state-wide policy, work-rights eligibility or other jobs do not.",
+  "sourceVerificationLimit": "CareerOne direct reads blocked (22); 18 LinkedIn listings read through public job platform but not confirmed at original school; NSW Taleo pages lack sufficient role-level text (9); NT board listing only (1); other 13 official employer/Gazette/Government role pages read."
+}
