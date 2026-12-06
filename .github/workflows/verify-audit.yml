@@ -1,0 +1,24 @@
+name: Verify public sponsorship review before Pages release
+on:
+  push:
+    branches: [main, "fix/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: audit-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate standalone site JavaScript
+        run: node --check app.js
+      - name: Validate 63 role evidence records and page labels
+        run: node --test scripts/verify-audit.test.mjs
