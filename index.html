@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AU + NZ Job Radar | أرشيف وظائف تدريس الإنجليزية</title>
+<meta name="description" content="استكشف أرشيف إعلانات تدريس الإنجليزية بأستراليا ونيوزيلندا، واحفظ الفرص على جهازك. الرعاية غير مثبتة والبحث ليس مباشرًا.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<div class="top-note" role="status"><span class="mini-dot"></span>أرشيف عام محفوظ — ليس ماسح وظائف مباشرًا ولا يرسل تنبيهات أو طلبات</div>
+<header class="masthead wrap">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◎</div>
+    <div><span class="brand-eyebrow">AUSTRALIA & NEW ZEALAND</span><h1>AU + NZ <em>JOB RADAR</em></h1></div>
+  </div>
+  <a class="source-link" href="https://github.com/momendaour1996-lab/au-nz-sponsor-job-radar" target="_blank" rel="noopener noreferrer">المشروع على GitHub ↗</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">✦ ENGLISH TEACHING OPPORTUNITIES</div>
+      <h2>ابحث عن فرصة التدريس<br><span>الأنسب لك في أستراليا ونيوزيلندا.</span></h2>
+      <p>استكشف الإعلانات المحفوظة من مصادر عامة، واحتفظ بالفرص الواعدة في قائمة تجهيز شخصية على جهازك. تحقق من الرعاية وتاريخ الإعلان من المصدر الأصلي قبل التقديم.</p>
+      <div class="hero-meta"><span>◷ <b id="snapshot-date">جارٍ قراءة تاريخ الأرشيف</b></span><span>◎ لا توجد رعاية فردية مؤكدة في هذه اللقطة</span></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><span class="radar-center"></span><span class="scan"></span><i class="p p1"></i><i class="p p2"></i><i class="p p3"></i></div>
+  </section>
+  <section class="metrics" aria-label="إحصاءات أرشيف الوظائف">
+    <div class="metric"><span class="metric-label">الوظائف المؤرشفة</span><strong id="total">—</strong><span>إعلانات في النسخة المحفوظة</span></div>
+    <div class="metric"><span class="metric-label">إعلانات أستراليا</span><strong id="au-count">—</strong><span>ولايات وإعلانات وطنية</span></div>
+    <div class="metric"><span class="metric-label">إعلانات نيوزيلندا</span><strong id="nz-count">—</strong><span>فرص مؤرشفة</span></div>
+    <div class="metric metric-highlight"><span class="metric-label">رعاية تأشيرة مثبتة</span><strong id="verified">—</strong><span>تحتاج دليلًا فرديًا من صاحب العمل</span></div>
+  </section>
+  <div class="content-grid">
+    <section class="results" aria-label="نتائج وظائف تدريس الإنجليزية">
+      <div class="section-heading"><div><span class="label">THE OPPORTUNITY FEED</span><h2>استكشف الوظائف</h2><p>هذه بيانات أرشيفية؛ بعض الإعلانات قد تكون منتهية.</p></div><span id="results-count" class="results-count">—</span></div>
+      <div class="filter-card">
+        <label class="search-box" for="query"><span aria-hidden="true">⌕</span><input id="query" type="search" autocomplete="off" placeholder="ابحث عن وظيفة أو مدرسة أو جهة توظيف..."></label>
+        <div class="filter-row">
+          <label>المنطقة<select id="location"><option value="">كل المناطق</option><option value="AU">أستراليا — وطني</option><option value="NSW">نيو ساوث ويلز</option><option value="VIC">فيكتوريا</option><option value="QLD">كوينزلاند</option><option value="SA">جنوب أستراليا</option><option value="WA">أستراليا الغربية</option><option value="NT">الإقليم الشمالي</option><option value="TAS">تسمانيا</option><option value="ACT">كانبرا</option><option value="NZ">نيوزيلندا</option></select></label>
+          <label>الرعاية<select id="sponsor"><option value="">كل الحالات</option><option value="verified">موثقة بدليل فردي</option><option value="conditional">بحاجة إلى تحقق</option><option value="unknown">غير مثبتة</option><option value="excluded">لا تستوفي شرط الرعاية</option></select></label>
+          <label>الترتيب<select id="sort"><option value="new">آخر اكتشاف مسجل</option><option value="az">الوظيفة أبجديًا</option></select></label>
+        </div>
+      </div>
+      <div class="feed-header"><span>الإعلانات <strong id="feed-title-count">—</strong></span><span>افتح الإعلان الأصلي للتحقق من صلاحيته</span></div>
+      <div id="jobs" class="job-list" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden>لا توجد وظائف مطابقة للفلاتر. جرّب تعديل البحث.</div>
+    </section>
+    <aside class="sidebar">
+      <section class="side-panel">
+        <div class="aside-symbol">▤</div><span class="label">MY PREPARATION BOARD</span><h2>فرصي المحفوظة</h2>
+        <p>احفظ وظيفة لتظهر هنا، ثم حدّث مرحلة تجهيزها بنفسك. البيانات محفوظة في هذا المتصفح فقط.</p>
+        <div class="saved-stat"><b id="saved-total">0</b><span>وظيفة محفوظة</span></div>
+        <div id="saved" class="saved-list"></div>
+        <p class="side-hint">الحفظ ليس تقديمًا ولا يرسل إلى صاحب العمل أي معلومات.</p>
+      </section>
+      <section class="side-panel safety-panel">
+        <div class="aside-symbol">✓</div><span class="label">SPONSORSHIP VERIFICATION</span><h2>تحقق قبل التقديم</h2>
+        <p>تأكد من قبول المتقدم المقيم خارج أستراليا، ومن تصريح الرعاية للوظيفة نفسها، وشروط التسجيل معلمًا.</p>
+        <div class="safe-row"><span class="status-point"></span>الرعاية في هذه اللقطة بحاجة إلى تدقيق</div>
+        <a class="outline-link" href="https://www.education.sa.gov.au/working-us/international-teachers" target="_blank" rel="noopener noreferrer">مسار المعلمين الدوليين — SA ↗</a>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><span>AU + NZ JOB RADAR · PUBLIC ARCHIVE</span><span>لا مراقبة حية • لا تنبيهات • لا إرسال طلبات • للأرشفة والتحضير فقط</span></div></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
