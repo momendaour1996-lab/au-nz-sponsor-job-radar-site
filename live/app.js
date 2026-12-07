@@ -1,0 +1,159 @@
+"use strict";
+// Public frontend. No secrets, external messages, automated submissions or new scheduled tasks.
+const API="https://groovy-pika-525.eu-west-1.convex.cloud";
+const $=id=>document.getElementById(id);
+const regions=["QLD","NSW","VIC","SA","WA","NT","TAS","ACT","AU","NZ"];
+const label={verified:"رعاية مثبتة بالنص، ليست موافقة فردية",conditional:"رعاية مشروطة وغير مضمونة",unknown:"السبونسر غير مثبت",excluded:"غير مؤهل/مستبعد"};
+const STORE="au-nz-radar-gh-live-device-v1";
+let jobs=[],health=[],cursor=null,more=false,device=null,active=false,busy=false,legacy=false;
+async function call(path,args={},kind="query"){
+ const res=await fetch(API+"/api/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path,args,format:"json"}),cache:"no-store",signal:AbortSignal.timeout(16000)});
+ if(!res.ok)throw Error("HTTP "+res.status);
+ const data=await res.json();
+ if(data.status!=="success")throw Error(data.errorMessage||"خطأ قاعدة البيانات");
+ return data.value;
+}
+const put=(id,v)=>$(id).textContent=String(v);
+const d=(t)=>t?new Intl.DateTimeFormat("ar-KW",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kuwait"}).format(t):"غير مثبت";
+function ago(t){if(!t)return"غير متاح";const m=Math.max(0,Math.floor((Date.now()-t)/60000));return m<1?"أقل من دقيقة":m<60?m+" دقيقة":m<1440?Math.floor(m/60)+" ساعة":Math.floor(m/1440)+" يوم";}
+function elem(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;}
+function url(raw){try{let x=new URL(raw);return x.protocol==="https:"&&!x.username&&!x.password?x.href:null}catch{return null;}}
+function feedback(msg,bad=false,id="pushMessage"){put(id,msg);$(id).classList.toggle("error",bad);}
+function myDevice(){try{let v=JSON.parse(localStorage.getItem(STORE)||"null");if(v&&v.id&&v.secret)return v;v={id:crypto.randomUUID(),secret:crypto.randomUUID()};localStorage.setItem(STORE,JSON.stringify(v));return v}catch{return{id:crypto.randomUUID(),secret:crypto.randomUUID()}}}
+function accountArgs(){return legacy?{deviceId:device.id}:{deviceId:device.id,deviceSecret:device.secret};}
+async function accountCall(path,extras={},kind="query"){
+ try{return await call(path,{...accountArgs(),...extras},kind);}
+ catch(e){
+  // Original Macaly backend may predate GitHub's newer deviceSecret check.
+  // The fallback is for that deployed legacy schema only; never guess credentials.
+  const message=String(e.message||"");
+  if(!legacy&&(/extra field|unexpected field|not allowed|invalid argument|Object contains/i.test(message))&&/deviceSecret/i.test(message)){
+   legacy=true;return call(path,{deviceId:device.id,...extras},kind);
+  }
+  throw e;
+ }
+}
+function selected(){
+ const words=id=>$(id).value.split(",").map(x=>x.trim().toLowerCase()).filter(x=>x.length>=2&&x.length<=70).slice(0,12);
+ return {includeUnknown:$("includeUnknown").checked,verifiedOnly:$("verifiedOnly").checked,
+  stateFilter:[...document.querySelectorAll("#stateChoices input:checked")].map(x=>x.value),
+  includeTerms:words("includeTerms"),excludeTerms:words("excludeTerms")};
+}
+function showSettings(v){
+ if(!v)return;
+ $("includeUnknown").checked=v.includeUnknown!==false;
+ $("verifiedOnly").checked=!!v.verifiedOnly;
+ $("includeTerms").value=(v.includeTerms||[]).join(", ");
+ $("excludeTerms").value=(v.excludeTerms||[]).join(", ");
+ document.querySelectorAll("#stateChoices input").forEach(x=>x.checked=(v.stateFilter||[]).includes(x.value));
+}
+function stateUI(){put("pushState",active?"مفعّل":"غير مفعّل");$("savePrefs").disabled=!active||busy;$("testPush").disabled=!active||busy;$("disablePush").disabled=!active||busy;$("enablePush").disabled=busy;}
+function renderJobs(){
+ let term=$("search").value.toLowerCase().trim(),kind=$("sponsorFilter").value,country=$("countryFilter").value,hours=$("freshnessFilter").value;
+ let list=jobs.filter(j=>{
+  if(j.sponsorship==="excluded")return false;
+  if(kind!=="all"&&j.sponsorship!==kind)return false;
+  if(country!=="all"&&(j.state==="NZ"?"NZ":"AU")!==country)return false;
+  if(hours!=="all"&&Date.now()-j.firstSeenAt>Number(hours)*3600000)return false;
+  return !term||[j.title,j.organisation,j.source,j.state].some(x=>String(x||"").toLowerCase().includes(term));
+ });
+ put("visibleCount",list.length);
+ feedback(list.length+" وظيفة من "+jobs.length+" وظيفة محمّلة. تاريخ الرصد لا يثبت تاريخ نشر الإعلان.",false,"feedStatus");
+ const box=$("jobList");box.replaceChildren();
+ for(const j of list){
+  const article=elem("article","job"),main=elem("div");
+  main.append(elem("h3",null,j.title),elem("p",null,(j.organisation||"صاحب العمل غير مثبت")+" · "+j.state+" · "+j.source));
+  const meta=elem("div","jobmeta");
+  meta.append(elem("span","pill "+(j.sponsorship==="conditional"?"warn":j.sponsorship==="verified"?"good":""),label[j.sponsorship]||label.unknown),
+    elem("span","pill","نشر: "+d(j.postedAt)),
+    elem("span","pill","أول رصد: "+ago(j.firstSeenAt)));
+  main.append(meta,elem("p",null,j.evidence||"لا يوجد دليل حاسم على رعاية المتقدم من الخارج."));
+  const href=url(j.url);if(href){const a=elem("a",null,"الانتقال إلى الإعلان ↗");a.href=href;a.target="_blank";a.rel="noopener noreferrer";main.append(a);}
+  article.append(main);box.append(article);
+ }
+ $("loadMore").hidden=!more;
+}
+function renderSources(){
+ const box=$("sourceList");box.replaceChildren();
+ if(!health.length){box.append(elem("p","status","لا يوجد سجل صحي حديث للمصادر."));return;}
+ for(const s of health.slice().sort((a,b)=>a.name.localeCompare(b.name))){
+  const fresh=Date.now()-s.checkedAt<(s.cadence*3+2)*60000,yes=s.healthy&&fresh&&s.matchedCount>0;
+  const block=elem("article","source");
+  const head=elem("b");head.append(elem("span","health "+(yes?"ok":s.healthy?"":"bad")),document.createTextNode(s.name));
+  block.append(head,elem("small",null,s.state+" · "+(yes?"يعمل ويُرجع وظائف":s.healthy?"اتصال بلا وظائف مطابقة أو انتهت حداثته":"فشل في المصدر")),
+    elem("small",null,"آخر فحص "+ago(s.checkedAt)+" · "+s.matchedCount+" نتائج"));
+  if(s.lastError)block.append(elem("small",null,s.lastError.slice(0,90)));
+  const href=url(s.url);if(href){const a=elem("a","url","فتح المصدر ↗");a.href=href;a.target="_blank";a.rel="noopener noreferrer";block.append(a);}
+  box.append(block);
+ }
+}
+async function load(append=false){
+ try{
+  put("dbState","جارٍ الاتصال");
+  const [s,h,p]=await Promise.all([
+   call("radar:status"),call("radar:listSourceHealth"),
+   call("radar:listJobs",{paginationOpts:{numItems:50,cursor:append?cursor:null}})
+  ]);
+  health=Array.isArray(h)?h:[];jobs=append?jobs.concat(p.page||[]):(p.page||[]);
+  cursor=p.continueCursor;more=!p.isDone;
+  put("dbState","متصل");
+  put("connection",s.initialized?"مراقبة الخادم نشطة":"فحص الخادم لم يبدأ");
+  put("jobCount",s.count);
+  put("lastScan","آخر فحص: "+ago(s.lastRunAt));
+  put("sourceCount",health.filter(x=>x.healthy&&x.matchedCount>0&&Date.now()-x.checkedAt<(x.cadence*3+2)*60000).length+" مصادر ذات وظائف حديثة من "+health.length);
+  put("sponsorCount",jobs.filter(x=>["conditional","verified"].includes(x.sponsorship)).length);
+  renderJobs();renderSources();
+ }catch(e){put("dbState","غير متصل");put("connection","تعذر الوصول للخادم");feedback("تعذر تحميل الوظائف الحية: "+e.message,true,"feedStatus");}
+}
+function keyBytes(input){
+ const value=(input+"=".repeat((4-input.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/");
+ const raw=atob(value),out=new Uint8Array(new ArrayBuffer(raw.length));
+ for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;
+}
+async function enable(){
+ if(busy)return;busy=true;stateUI();
+ try{
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw Error("Web Push غير مدعوم هنا. على iPhone افتح من أيقونة تطبيق مُضاف للشاشة الرئيسية عبر Safari.");
+  if(await Notification.requestPermission()!=="granted")throw Error("لم يُسمح بالإشعارات. راجع إعدادات الجهاز والمتصفح.");
+  const key=await call("radar:publicPushKey");
+  if(typeof key!=="string"||key.length<50)throw Error("مفتاح Web Push العام غير متاح.");
+  const registration=await navigator.serviceWorker.register("./sw.js",{scope:"./"});await navigator.serviceWorker.ready;
+  let sub=await registration.pushManager.getSubscription();
+  if(!sub)sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(key)});
+  const data=sub.toJSON();
+  const r=await accountCall("radar:registerDevice",{endpoint:sub.endpoint,p256dh:data.keys?.p256dh||"",auth:data.keys?.auth||"",...selected()},"mutation");
+  if(!r.ok)throw Error(r.reason||"رفض الخادم تسجيل الاشتراك");
+  active=true;feedback("تم تسجيل هذا الجهاز في الرادار. اضغط اختبار الإشعار ثم تحقق من وصوله فعليًا.");
+ }catch(e){feedback(String(e.message||e),true);}finally{busy=false;stateUI();}
+}
+async function savePrefs(){
+ if(!active||busy)return;busy=true;stateUI();
+ try{let r=await accountCall("radar:setPreferences",{enabled:true,...selected()},"mutation");feedback(r?"حُفظت الفلاتر على الخادم.":"فشل حفظ الفلاتر.",!r);}
+ catch(e){feedback(e.message,true);}finally{busy=false;stateUI();}
+}
+async function testPush(){
+ if(!active||busy)return;busy=true;stateUI();
+ try{const r=await accountCall("radar:requestTest",{},"mutation");feedback(r.ok?"استقبل الخادم طلب اختبار. تحقّق من ظهور الإشعار على جهازك؛ هذه الرسالة ليست إثبات تسليم.":r.reason||"فشل الاختبار",!r.ok);}
+ catch(e){feedback(e.message,true);}finally{busy=false;stateUI();}
+}
+async function disable(){
+ if(!active||busy)return;busy=true;stateUI();
+ try{const r=await accountCall("radar:setPreferences",{enabled:false,...selected()},"mutation");if(r)active=false;feedback(r?"تم تعطيل تنبيهات هذا الجهاز.":"تعذر إيقاف التنبيهات.",!r);}
+ catch(e){feedback(e.message,true);}finally{busy=false;stateUI();}
+}
+async function init(){
+ device=myDevice();
+ for(const name of regions){const box=elem("label"),check=elem("input");check.type="checkbox";check.value=name;box.append(check,document.createTextNode(name));$("stateChoices").append(box);}
+ for(const id of ["search","sponsorFilter","countryFilter","freshnessFilter"])$(id).addEventListener("input",renderJobs);
+ $("refresh").addEventListener("click",()=>load());
+ $("loadMore").addEventListener("click",()=>load(true));
+ $("enablePush").addEventListener("click",enable);
+ $("savePrefs").addEventListener("click",savePrefs);
+ $("testPush").addEventListener("click",testPush);
+ $("disablePush").addEventListener("click",disable);
+ const [a]=await Promise.allSettled([accountCall("radar:getDevice"),load()]);
+ if(a.status==="fulfilled"){showSettings(a.value);active=!!a.value.enabled;stateUI();if(active)feedback("هذا الجهاز مسجل للتنبيهات. جرّب إشعارًا فعليًا للتأكد من وصوله.");}
+ else feedback("لم أتمكن من قراءة اشتراك هذا الجهاز: "+a.reason?.message,true);
+ setInterval(()=>{if(document.visibilityState==="visible")load();},60000);
+}
+document.addEventListener("DOMContentLoaded",init);
