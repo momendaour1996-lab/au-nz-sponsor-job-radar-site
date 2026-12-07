@@ -170,7 +170,8 @@ test("new official sponsor pathways render without claiming confirmed roles or s
   assert.ok(html.includes('id="program-total"'));
   assert.ok(html.includes('id="approved-employers-total"'));
   assert.ok(html.includes('href="./live/"'));
-  assert.ok(html.includes("الرادار الحي (تجريبي)"));
+  assert.ok(html.includes("الرادار الحي (الخادم القديم)"));
+  assert.ok(html.includes('href="./independent/"'));
   assert.ok(!script.includes("navigator.serviceWorker.register("));
   assert.ok(!script.includes("setInterval("));
   assert.ok(!script.includes("sendNotification("));

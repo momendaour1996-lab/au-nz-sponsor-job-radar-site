@@ -41,3 +41,10 @@ See [sponsorship evidence and limitations](SPONSORSHIP_AUDIT.md). Latest evidenc
 ## Live frontend integrity repair — 7 Dec 2026
 
 The `/live/` beta now paginates beyond the first 50 records (up to 500 per batch), distinguishes **loaded** vs **backend-reported** totals, does not label `initialized` as sufficient evidence of fresh scanning, and defaults to secondary English titles that have conditional/verified sponsorship **signals** (not employer promises). Previously registered notification devices and existing server timers are unchanged; new visitors see the unknown-sponsorship push preference unchecked. This patch introduces no new scheduled work and does not confirm Web Push delivery. See [the precise release status](live/STATUS.md) and [source tests](scripts/verify-live-quality.test.mjs).
+
+
+## Independent read-only GitHub Pages view — 7 December 2026
+
+**[Open the independent snapshot](https://momendaour1996-lab.github.io/au-nz-sponsor-job-radar-site/independent/)**. This is an intentionally separate, strictly read-only view from GitHub Pages to the user's independently controlled Convex **development** database `dependable-flamingo-148` in Sydney. It never registers Web Push devices, sends notifications, schedules scans, submits applications, or changes employment records. All data comes from read-only `radar:status` and paginated `radar:listJobs` queries. A manual refresh re-reads only.
+
+A one-time **[exact 71/71 job record parity run](https://github.com/momendaour1996-lab/au-nz-sponsor-job-radar/actions/runs/47835906987)** at 13:55 UTC on 7 Dec 2026 confirmed **0 missing, 0 extra, 0 modified records** comparing old Macaly-managed Convex and independent development Convex; hashes match. It does NOT certify continuous synchronization, source monitoring, job vacancy availability, job-specific employer visa sponsorship, Web Push receipt or completion of the backend cutover. The independent environment has **zero scheduled Cron jobs**; old original production remains untouched until a safe full migration is proven.
