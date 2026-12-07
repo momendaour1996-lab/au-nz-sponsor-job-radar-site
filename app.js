@@ -59,8 +59,12 @@ function makeJob(job){
   if(job.sponsorshipFinding==="role_ad_considers_international_sponsorship")badges.append(node("span","attention","الإعلان يذكر إمكان دراسة رعاية دولية"));
   box.append(badges,node("div","job-source","المصدر: "+job.source+" · أول ظهور بالسجل: "+archiveDate(job.firstSeenAt)));
   if(job.deadline)box.append(node("div","job-deadline",deadlineLabel(job.deadline)));
-  if(job.listingStatus==="posting_listed_employer_appointment_unverified")
+  if(job.officialBoardStatus==="not_listed_in_current_public_index"){
+    const warning=node("p","official-board-warning","فحص بوابة المدرسة 7 ديسمبر 2026: لم يُعثر على المسمى في القائمة العامة الحالية؛ إعلان منصة التوظيف لا يزال ظاهرًا. استمرار الشاغر غير مؤكد، وعدم ظهوره لا يثبت إغلاقه.");
+    box.append(warning);
+  }else if(job.listingStatus==="posting_listed_employer_appointment_unverified"){
     box.append(node("p","audit-grade","نُشر في منصة وظائف؛ لا يوجد تأكيد مستقل بأن الوظيفة ما زالت متاحة لدى صاحب العمل."));
+  }
   const evidence=node("p","audit-evidence",job.evidenceSummary||"لا يوجد دليل كافٍ على رعاية هذه الوظيفة.");
   const status=node("p","audit-grade","دليل المراجعة: "+(reviewLabels[job.reviewStatus]||"غير محسوم")+" · 7 ديسمبر 2026");
   const note=node("div","audit-detail");note.append(evidence,status);
@@ -110,6 +114,22 @@ function renderPathways(paths){
       if(!safeHref(url))continue;
       const a=node("a","",caption);a.href=url;a.target="_blank";a.rel="noopener noreferrer";urls.append(a);
     }
+    if(p.currentTeachingAdvert){
+      const adv=p.currentTeachingAdvert;
+      const extra=node("div","path-current-role");
+      extra.append(node("span","path-type","إعلان حالي لمسار معلمين ثانويين — ليس شاغر إنجليزي مثبتًا"));
+      const title=node("a","path-role-title",adv.title);
+      if(safeHref(adv.url)){title.href=adv.url;title.target="_blank";title.rel="noopener noreferrer";}
+      extra.append(title,node("p","","آخر موعد معلن: 4 يناير 2027. الرعاية قد تُدرس، ولا تعني قبول المتقدم تلقائيًا."));
+      extra.append(node("p","eligibility-warning","تنبيه تضارب الأهلية: إعلان Secondary Teacher يشير إلى شرط مؤهل Primary Education. لا يوجد تأكيد أن هذا الإعلان يقبل تخصص English Secondary."));
+      card.append(extra);
+    }
+    if(p.expressionOfInterestConflict){
+      const extra=node("p","eligibility-warning","تضارب مؤكد في صفحات الجهة: سياسة الرعاية ترحب بمرشحين من الخارج، لكن نموذج Register Your Interest يشترط على المتقدمين من الخارج تأشيرة عمل سارية. لا تُفترض أهلية التقديم إلى النموذج.");
+      const a=node("a","review-link","راجع شرط نموذج الاهتمام ↗");
+      a.href=p.expressionOfInterestConflict.url;a.target="_blank";a.rel="noopener noreferrer";
+      card.append(extra,a);
+    }
     card.append(urls);root.append(card);
   }
 }
@@ -145,10 +165,11 @@ function render(){
   else if(el("sort").value==="deadline")shown.sort((a,b)=>
     (a.deadline||"9999").localeCompare(b.deadline||"9999")||b.firstSeenAt-a.firstSeenAt);
   else if(el("sort").value==="review")shown.sort((a,b)=>{
-    const rank=j=>j.sponsorshipFinding==="role_ad_considers_international_sponsorship"?0:
+    const rank=j=>j.sponsorshipFinding==="role_ad_considers_international_sponsorship"&&j.officialBoardStatus==="not_listed_in_current_public_index"?2:
+      j.sponsorshipFinding==="role_ad_considers_international_sponsorship"?0:
       j.sponsorshipFinding==="sponsorship_request_option"?1:
-      j.sponsorship==="excluded"||j.subjectFit==="english_not_listed"?4:
-      j.sponsorshipFinding==="insufficient_hours_for_aewv"?3:2;
+      j.sponsorship==="excluded"||j.subjectFit==="english_not_listed"?5:
+      j.sponsorshipFinding==="insufficient_hours_for_aewv"?4:3;
     return rank(a)-rank(b)||(a.deadline||"9999").localeCompare(b.deadline||"9999")||b.firstSeenAt-a.firstSeenAt;
   });
   else shown.sort((a,b)=>b.firstSeenAt-a.firstSeenAt);
