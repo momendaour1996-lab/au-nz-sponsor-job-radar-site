@@ -23,5 +23,6 @@ jobs:
           node --check app.js
           node --check live/quality.mjs
           node --input-type=module --check < live/app.js
+          node --check independent/app.mjs
       - name: Verify role evidence and real-live-feed pagination/filter logic
-        run: node --test scripts/verify-audit.test.mjs scripts/verify-live-quality.test.mjs
+        run: node --test scripts/verify-audit.test.mjs scripts/verify-live-quality.test.mjs scripts/verify-independent-snapshot.test.mjs

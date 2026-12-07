@@ -45,3 +45,11 @@ Verified 7 December 2026. Original public archive and its audited dataset remain
 ## 7 Dec 2026 — notification registration honesty (frontend only)
 
 The old live frontend printed an unqualified **"مفعّل"** once the legacy backend said a device registration was enabled. This does not prove that the currently running browser has OS permission, holds an active PushManager subscription, or received any notification. The public view now distinguishes *server registration* from *actual device delivery*, checks browser notification permission only by read-only property access, and states that real delivery remains unverified. No subscription was created, reactivated, modified, tested or canceled; no original monitoring/cron/backend was touched.
+
+
+## Verified independent snapshot, exact backend data parity — 7 Dec 2026
+
+- Independent development Convex: https://dependable-flamingo-148.ap-southeast-2.convex.cloud ; one-time deploy https://github.com/momendaour1996-lab/au-nz-sponsor-job-radar/actions/runs/47833658547 succeeded with the scanner Cron replaced by an empty schedule during deployment. Dashboard's Cron Jobs page showed no registered jobs.
+- The private GitHub source's one-time independent frontend build succeeded https://github.com/momendaour1996-lab/au-nz-sponsor-job-radar/actions/runs/47834083496 . Artifact exists but is not published as the existing live site.
+- Exact read-only backend data comparison [workflow run](https://github.com/momendaour1996-lab/au-nz-sponsor-job-radar/actions/runs/47835906987) **PASS** at 2026-12-07 13:55 UTC: 71 original records versus 71 independent records, missing 0, extra 0, modified 0, matching SHA-256 digests. Equality is point-in-time and will not be maintained automatically by this deployment.
+- For safe manual viewing, the GitHub Pages site now has `/independent/`: a new *read-only* listing interface querying the independent development backend. It does not contain the live page's notification UI/service-worker, never schedules checks or invokes API mutations, and clearly labels snapshot age. Do not call it a live job monitor or replace `/live/` without independently verified monitoring and delivery. The old Macaly project is not deleted.
