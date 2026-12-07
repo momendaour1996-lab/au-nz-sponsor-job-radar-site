@@ -1,7 +1,7 @@
 {
   "reviewDate": "2026-12-07",
-  "reviewedRecords": 63,
-  "evidenceBasis": "Role text on publisher website or publicly indexed extract; blocked and limited pages explicitly marked. Employer contact and sponsorship offers not obtained.",
+  "reviewedRecords": 65,
+  "evidenceBasis": "Role text on publisher website or publicly indexed extract; blocked and limited pages explicitly marked. Employer contact and sponsorship offers not obtained. Additional 2 school-authored job-board adverts were publicly accessible on 7 Dec 2026 and quoted sponsorship possible, not guaranteed.",
   "roleSpecificOffshoreSponsorConfirmed": 0,
   "canRequestSponsorInForm": 1,
   "explicitCitizenshipOrPRRestriction": 1,
@@ -12,7 +12,8 @@
     "platform_listing_read": 18,
     "publisher_page_read": 13,
     "board_listing_only": 1,
-    "portal_limited": 9
+    "portal_limited": 9,
+    "school_posting_on_job_board": 2
   },
   "qualifications": "Approval of a visa and individual teacher registration remain separate requirements. No school-specific sponsor approval inferred from a policy page.",
   "policies": {
@@ -25,5 +26,35 @@
   "liveMonitoring": false,
   "alertsActive": false,
   "roleSpecificEvidenceDefinition": "Only employer's exact job-ad statement explicitly allowing and offering visa sponsorship to offshore applicants qualifies. A request option, state-wide policy, work-rights eligibility or other jobs do not.",
-  "sourceVerificationLimit": "CareerOne direct reads blocked (22); 18 LinkedIn listings read through public job platform but not confirmed at original school; NSW Taleo pages lack sufficient role-level text (9); NT board listing only (1); other 13 official employer/Gazette/Government role pages read."
+  "sourceVerificationLimit": "CareerOne direct reads blocked (22); 18 LinkedIn listings read through public job platform but not confirmed at original school; NSW Taleo pages lack sufficient role-level text (9); NT board listing only (1); other 13 official employer/Gazette/Government role pages read. 2 additional NT Christian Schools' advertisements on Teachers On Net mention conditional international sponsorship, but continued listing on the school's own careers board and candidate religious eligibility could not be independently established.",
+  "newRolesReviewed": 2,
+  "roleSpecificConditionalVisaMention": 2,
+  "confirmedApprovedSponsorEmployers": 1,
+  "employerSponsorshipPolicySource": "https://www.ceont.catholic.edu.au/employment/sponsored-visa-sponsorship-pathways/",
+  "employerPaths": [
+    {
+      "id": "cent",
+      "name": "Catholic Education Northern Territory (CENT)",
+      "kind": "approved_sponsor_confirmed_by_employer",
+      "source": "https://www.ceont.catholic.edu.au/employment/sponsored-visa-sponsorship-pathways/",
+      "application": "https://www.ceont.catholic.edu.au/employment/teachnt-in-catholic-schools/",
+      "note": "Catholic Education NT explicitly states it is an approved visa sponsor, welcomes overseas teacher applications, and offers sponsorship for eligible roles under criteria for 482/494/186. It does not certify sponsorship for any particular open English job."
+    },
+    {
+      "id": "ntgovernment",
+      "name": "Northern Territory Department of Education and Training",
+      "kind": "school_discretion_policy",
+      "source": "https://www.teachintheterritory.nt.gov.au/jobs/apply-overseas",
+      "application": "https://jobs.nt.gov.au/Home/JobDetails?rtfId=104487",
+      "note": "Government guide states certain NT schools may offer sponsorship at each school’s discretion. The classroom-teacher pool can consider candidates for multiple positions but there is no promise of visa sponsorship."
+    },
+    {
+      "id": "ntchristian",
+      "name": "NT Christian Schools",
+      "kind": "role_ad_conditional_sponsorship",
+      "source": "https://www.ntchristianschools.com.au/careers/",
+      "application": "https://jobs.ntchristianschools.com.au/",
+      "note": "The two English teacher advertisements say visa sponsorship may be considered for international applicants. Employer policy includes compulsory personal Christian belief and practice requirements; availability remains to be independently confirmed."
+    }
+  ]
 }
