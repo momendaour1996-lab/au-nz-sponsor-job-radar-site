@@ -72,6 +72,20 @@ function renderJobs(){
  const scope=more?" (لم تُحمّل جميع صفحات قاعدة البيانات)":" (جميع الصفحات محمّلة)";
  feedback(list.length+" وظيفة مطابقة من "+jobs.length+" سجل محمّل، والإجمالي الذي يبلّغه الخادم "+totalInDb+scope+". تاريخ الاكتشاف ليس تاريخ النشر.",false,"feedStatus");
  const box=$("jobList");box.replaceChildren();
+ if(!list.length){
+  const empty=elem("section","job-empty");
+  empty.append(
+   elem("h3",null,"لا توجد وظيفة تطابق شروط العرض الحالية"),
+   elem("p",null,"لم تظهر في السجلات المحمّلة وظيفة بعنوان إنجليزي ثانوي مع إشارة رعاية وفق المرشحات الحالية. هذه ليست شهادة بعدم وجود وظائف لدى مدارس أخرى، وليست إثباتًا لرفض الرعاية.")
+  );
+  const widen=elem("button","btn secondary","عرض وظائف الإنجليزية حتى مع سبونسر غير مثبت");
+  widen.type="button";
+  widen.addEventListener("click",()=>{$("sponsorFilter").value="all";renderJobs();});
+  const archive=elem("a","btn ghost","فتح الأرشيف المدقق");
+  archive.href="../";archive.rel="noopener noreferrer";
+  empty.append(widen,archive);
+  box.append(empty);
+ }
  for(const j of list){
   const article=elem("article","job"),main=elem("div");
   main.append(elem("h3",null,j.title),elem("p",null,(j.organisation||"صاحب العمل غير مثبت")+" · "+j.state+" · "+j.source));
@@ -94,7 +108,7 @@ function renderSources(){
   const head=elem("b");head.append(elem("span","health "+(yes?"ok":s.healthy?"":"bad")),document.createTextNode(s.name));
   block.append(head,elem("small",null,s.state+" · "+(yes?"يعمل ويُرجع وظائف":s.healthy?"اتصال بلا وظائف مطابقة أو انتهت حداثته":"فشل في المصدر")),
     elem("small",null,"آخر فحص "+ago(s.checkedAt)+" · "+s.matchedCount+" نتائج"));
-  if(s.lastError)block.append(elem("small",null,s.lastError.slice(0,90)));
+  if(s.lastError&&!yes)block.append(elem("small",null,"آخر خطأ مسجل: "+s.lastError.slice(0,90)));
   const href=url(s.url);if(href){const a=elem("a","url","فتح المصدر ↗");a.href=href;a.target="_blank";a.rel="noopener noreferrer";block.append(a);}
   box.append(block);
  }

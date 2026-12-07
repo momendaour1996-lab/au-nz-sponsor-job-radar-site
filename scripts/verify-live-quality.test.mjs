@@ -111,3 +111,14 @@ test("no new schedules or device activation and existing backend untouched by th
  assert.doesNotMatch(script,/new Notification\(/);
  assert.match(statusDoc,/Push \*\*delivery to a real iPhone or Windows Opera device is unverified\*\*/);
 });
+
+test("zero matching sponsor jobs receives truthful explanation and a non-mutating browsing option",()=>{
+ assert.match(script,/if\(!list\.length\)/);
+ assert.match(script,/لا توجد وظيفة تطابق شروط العرض الحالية/);
+ assert.match(script,/هذه ليست شهادة بعدم وجود وظائف/);
+ assert.match(script,/widen\.addEventListener\("click"/);
+ assert.match(script,/\$\("sponsorFilter"\)\.value="all"/);
+ assert.match(script,/archive\.href="\.\.\/"/);
+ assert.match(script,/if\(s\.lastError&&!yes\)/);
+ assert.doesNotMatch(script,/if\(s\.lastError\)block\.append/);
+});
