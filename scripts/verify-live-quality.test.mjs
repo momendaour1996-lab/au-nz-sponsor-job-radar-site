@@ -91,7 +91,8 @@ test("live page explicitly scopes counts and labels notifications as unverified"
  assert.match(html,/id="loadedScope"/);
  assert.match(html,/option value="signals" selected/);
  assert.match(html,/id="englishOnly" checked/);
- assert.match(html,/type="module" src="\.\/app\.js\?v=5"/);
+ assert.match(html,/type="module" src="\.\/app\.js\?v=6"/);
+ assert.match(html,/href="\.\/styles\.css\?v=6"/);
  assert.match(html,/id="includeUnknown"/);
  assert.doesNotMatch(html,/id="includeUnknown" checked/);
  assert.match(html,/لم يُختبر وصول Web Push فعليًا/);
