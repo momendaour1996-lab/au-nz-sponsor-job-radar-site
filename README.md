@@ -13,3 +13,10 @@ Public, read-only Arabic dashboard for archived secondary English teacher vacanc
 - **No scheduled alerts, recurring monitoring, automatic outbound mail, or automatic applications**. The website stores saved roles locally in the current browser only.
 
 See [sponsorship evidence and limitations](SPONSORSHIP_AUDIT.md). Latest evidence data: [65 audited roles](data/jobs.json) and [verification summary](data/verification.json). Publishing uses GitHub Pages from the **public site-only repository**. Original private engine and data are not published.
+
+
+## Source status correction — 7 Dec 2026
+
+- Both recent NT Christian Schools English job-board adverts remain visible on Teachers On Net but are **not currently listed under those exact titles on the employer's official careers index**. Their current availability is **unverified**, not confirmed open or closed.
+- A [CENT Secondary Teacher general intake](https://teacherson.net/vacancy/160026-secondary-teacher-catholic-education-northern-territory) accepts candidates with potential visa sponsorship consideration (advert deadline 4 Jan 2027), but **English is not specified**; it is a separate pathway card rather than a new English vacancy.
+- CENT's [visa sponsorship page](https://www.ceont.catholic.edu.au/employment/sponsored-visa-sponsorship-pathways/) and [Register Your Interest page](https://www.ceont.catholic.edu.au/employment/register-your-interest/) conflict over the requirement for an overseas applicant to already hold a valid work visa. This has been flagged, not resolved by assumption.
