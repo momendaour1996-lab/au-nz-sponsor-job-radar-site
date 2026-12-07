@@ -1,2 +1,15 @@
-# au-nz-sponsor-job-radar-site
-Public, read-only archive of English teaching vacancies in Australia &amp; New Zealand. No live monitoring or sponsorship verification.
+# AU + NZ Sponsor Job Radar — audited public archive
+
+**[Open the published website](https://momendaour1996-lab.github.io/au-nz-sponsor-job-radar-site/)**
+
+Public, read-only Arabic dashboard for archived secondary English teacher vacancies in Australia and New Zealand, audited 7 December 2026. It is **not** a live vacancy monitor, notification service, or employer application service.
+
+- **65** public postings: 63 inherited archived opportunities plus 2 researched NT teacher adverts; **62** have English listed.
+- **0** individually confirmed sponsorship approvals for an overseas applicant. **3 conditional leads:** 2 adverts saying international sponsorship *may be considered* (Marrara Christian College / Nhulunbuy Christian College), and 1 TCE5223 form option to request sponsorship. All require independent employer confirmation.
+- [Catholic Education Northern Territory](https://www.ceont.catholic.edu.au/employment/sponsored-visa-sponsorship-pathways/) explicitly states it is an approved visa sponsor (network-level, not a guarantee for any role); government school-discretion and NT Christian Schools policies are presented separately.
+- Both new NT Christian Schools English role advertisements have **mandatory personal Christian ethos, religious observance and teaching obligations**. The dashboard shows these prominently; no applicant eligibility is inferred.
+- 22 original CareerOne links were not directly readable, 9 NSW role pages contained incomplete details. This is *uncertainty*, not evidence that a vacancy is closed or a school refuses sponsorship.
+- Search, source links, role eligibility, deadlines, subject fit, sponsor-evidence categories and browser-only saved/preparation stages are available. Nothing is sent to a school.
+- **No scheduled alerts, recurring monitoring, automatic outbound mail, or automatic applications**. The website stores saved roles locally in the current browser only.
+
+See [sponsorship evidence and limitations](SPONSORSHIP_AUDIT.md). Latest evidence data: [65 audited roles](data/jobs.json) and [verification summary](data/verification.json). Publishing uses GitHub Pages from the **public site-only repository**. Original private engine and data are not published.
