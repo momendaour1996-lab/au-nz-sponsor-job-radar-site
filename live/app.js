@@ -1,11 +1,12 @@
 "use strict";
+import { filterJobs,feedCoverage,countSponsorshipSignals,fetchJobPages } from "./quality.mjs";
 // Public frontend. No secrets, external messages, automated submissions or new scheduled tasks.
 const API="https://groovy-pika-525.eu-west-1.convex.cloud";
 const $=id=>document.getElementById(id);
 const regions=["QLD","NSW","VIC","SA","WA","NT","TAS","ACT","AU","NZ"];
 const label={verified:"رعاية مثبتة بالنص، ليست موافقة فردية",conditional:"رعاية مشروطة وغير مضمونة",unknown:"السبونسر غير مثبت",excluded:"غير مؤهل/مستبعد"};
 const STORE="au-nz-radar-gh-live-device-v1";
-let jobs=[],health=[],cursor=null,more=false,device=null,active=false,busy=false,legacy=true;
+let jobs=[],health=[],cursor=null,more=false,device=null,active=false,busy=false,legacy=true,loading=false,totalInDb=0;
 async function call(path,args={},kind="query"){
  const res=await fetch(API+"/api/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path,args,format:"json"}),cache:"no-store",signal:AbortSignal.timeout(16000)});
  if(!res.ok)throw Error("HTTP "+res.status);
@@ -62,16 +63,14 @@ function showSettings(v){
 }
 function stateUI(){put("pushState",active?"مفعّل":"غير مفعّل");$("savePrefs").disabled=!active||busy;$("testPush").disabled=!active||busy;$("disablePush").disabled=!active||busy;$("enablePush").disabled=busy;}
 function renderJobs(){
- let term=$("search").value.toLowerCase().trim(),kind=$("sponsorFilter").value,country=$("countryFilter").value,hours=$("freshnessFilter").value;
- let list=jobs.filter(j=>{
-  if(j.sponsorship==="excluded")return false;
-  if(kind!=="all"&&j.sponsorship!==kind)return false;
-  if(country!=="all"&&(j.state==="NZ"?"NZ":"AU")!==country)return false;
-  if(hours!=="all"&&Date.now()-j.firstSeenAt>Number(hours)*3600000)return false;
-  return !term||[j.title,j.organisation,j.source,j.state].some(x=>String(x||"").toLowerCase().includes(term));
+ const list=filterJobs(jobs,{
+  term:$("search").value,sponsor:$("sponsorFilter").value,
+  country:$("countryFilter").value,hours:$("freshnessFilter").value,
+  englishOnly:$("englishOnly").checked
  });
  put("visibleCount",list.length);
- feedback(list.length+" وظيفة من "+jobs.length+" وظيفة محمّلة. تاريخ الرصد لا يثبت تاريخ نشر الإعلان.",false,"feedStatus");
+ const scope=more?" (لم تُحمّل جميع صفحات قاعدة البيانات)":" (جميع الصفحات محمّلة)";
+ feedback(list.length+" وظيفة مطابقة من "+jobs.length+" سجل محمّل، والإجمالي في قاعدة البيانات "+totalInDb+scope+". تاريخ الاكتشاف ليس تاريخ النشر.",false,"feedStatus");
  const box=$("jobList");box.replaceChildren();
  for(const j of list){
   const article=elem("article","job"),main=elem("div");
@@ -101,22 +100,37 @@ function renderSources(){
  }
 }
 async function load(append=false){
+ if(loading)return;
+ loading=true;
+ $("refresh").disabled=true;$("loadMore").disabled=true;
  try{
   put("dbState","جارٍ الاتصال");
-  const [s,h,p]=await Promise.all([
+  const [s,h,parts]=await Promise.all([
    call("radar:status"),call("radar:listSourceHealth"),
-   call("radar:listJobs",{paginationOpts:{numItems:50,cursor:append?cursor:null}})
+   fetchJobPages(args=>call("radar:listJobs",args),{cursor:append?cursor:null,limit:500})
   ]);
-  health=Array.isArray(h)?h:[];jobs=append?jobs.concat(p.page||[]):(p.page||[]);
-  cursor=p.continueCursor;more=!p.isDone;
-  put("dbState","متصل");
-  put("connection",s.initialized?"مراقبة الخادم نشطة":"فحص الخادم لم يبدأ");
-  put("jobCount",s.count);
-  put("lastScan","آخر فحص: "+ago(s.lastRunAt));
-  put("sourceCount",health.filter(x=>x.healthy&&x.matchedCount>0&&Date.now()-x.checkedAt<(x.cadence*3+2)*60000).length+" مصادر ذات وظائف حديثة من "+health.length);
-  put("sponsorCount",jobs.filter(x=>["conditional","verified"].includes(x.sponsorship)).length);
+  const fresh=append?jobs.concat(parts.items):parts.items;
+  // A refresh replaces the previous snapshot; pagination and repeated keys do not duplicate roles.
+  jobs=[...new Map(fresh.map(j=>[String(j._id||j.key||j.url),j])).values()];
+  health=Array.isArray(h)?h:[];
+  cursor=parts.cursor;more=!parts.complete;
+  const c=feedCoverage(s,health,jobs.length,parts.complete);
+  totalInDb=c.total;
+  put("dbState","متصل بالخادم — صلاحية الوظائف غير مؤكدة");
+  put("connection",c.headline);
+  put("jobCount",c.total);
+  put("lastScan","آخر محاولة فحص: "+ago(s.lastRunAt)+(c.recent?"":" · لا دليل حديث"));
+  put("sourceCount",c.matched+" مصادر لها نتائج حديثة من "+c.sourceTotal+"؛ لا تعني تغطية كاملة");
+  put("sponsorCount",countSponsorshipSignals(jobs));
+  put("loadedScope",jobs.length+" من "+c.total+(parts.complete?" · كل الصفحات":" · صفحات متبقية"));
   renderJobs();renderSources();
- }catch(e){put("dbState","غير متصل");put("connection","تعذر الوصول للخادم");feedback("تعذر تحميل الوظائف الحية: "+e.message,true,"feedStatus");}
+ }catch(e){
+  put("dbState","تعذّر التحديث — لا دليل حالي");
+  put("connection","تعذر التحقق من الفحص الحالي");
+  feedback("تعذر تحديث البيانات: "+e.message+". النتائج السابقة، إن وجدت، لا تثبت أنها محدثة.",true,"feedStatus");
+ }finally{
+  loading=false;$("refresh").disabled=false;$("loadMore").disabled=false;
+ }
 }
 function keyBytes(input){
  const value=(input+"=".repeat((4-input.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/");
@@ -157,7 +171,7 @@ async function disable(){
 async function init(){
  device=myDevice();
  for(const name of regions){const box=elem("label"),check=elem("input");check.type="checkbox";check.value=name;box.append(check,document.createTextNode(name));$("stateChoices").append(box);}
- for(const id of ["search","sponsorFilter","countryFilter","freshnessFilter"])$(id).addEventListener("input",renderJobs);
+ for(const id of ["search","sponsorFilter","countryFilter","freshnessFilter","englishOnly"])$(id).addEventListener("input",renderJobs);
  $("refresh").addEventListener("click",()=>load());
  $("loadMore").addEventListener("click",()=>load(true));
  $("enablePush").addEventListener("click",enable);
