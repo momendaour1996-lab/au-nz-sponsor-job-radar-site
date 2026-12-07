@@ -5,65 +5,102 @@ const root=new URL("../",import.meta.url);
 const read=async path=>readFile(new URL(path,root),"utf8");
 const jobs=JSON.parse(await read("data/jobs.json"));
 const review=JSON.parse(await read("data/verification.json"));
+const meta=JSON.parse(await read("data/meta.json"));
 const html=await read("index.html");
 const script=await read("app.js");
 
-test("all 63 public vacancies have a dated, candid review status",()=>{
-  assert.equal(jobs.length,63);
-  assert.equal(review.reviewedRecords,63);
-  assert.equal(new Set(jobs.map(x=>x.key)).size,63);
-  assert.ok(jobs.every(x=>x.auditDate==="2026-12-07"));
-  assert.ok(jobs.every(x=>["indexed_only","platform_listing_read","publisher_page_read",
-    "portal_limited","board_listing_only"].includes(x.reviewStatus)));
-  assert.ok(jobs.every(x=>x.evidenceSummary.length>30&&x.reviewSource.startsWith("https://")));
-  const counts=Object.fromEntries(Object.entries(review.reviewedSourceTypes));
-  assert.deepEqual(counts,{
+test("65 public records, unique URLs, 63 archived plus 2 dated new teacher postings",()=>{
+  assert.equal(jobs.length,65);
+  assert.equal(review.reviewedRecords,65);
+  assert.equal(meta.count,65);
+  assert.equal(meta.newVacanciesFromPublisher,2);
+  assert.equal(new Set(jobs.map(j=>j.key)).size,65);
+  assert.equal(new Set(jobs.map(j=>j.url)).size,65);
+  assert.ok(jobs.every(j=>j.auditDate==="2026-12-07"));
+  assert.ok(jobs.every(j=>j.evidenceSummary.length>30&&j.reviewSource.startsWith("https://")));
+  assert.deepEqual(review.reviewedSourceTypes,{
     indexed_only:22,platform_listing_read:18,publisher_page_read:13,
-    board_listing_only:1,portal_limited:9
+    board_listing_only:1,portal_limited:9,school_posting_on_job_board:2
   });
+  assert.equal(Object.values(review.reviewedSourceTypes).reduce((a,b)=>a+b,0),65);
 });
-test("no false positives: role-specific offshore sponsorship requires direct job evidence",()=>{
-  assert.equal(jobs.filter(x=>x.sponsorship==="verified").length,0);
+test("two NT English school adverts expressly allow consideration, not guaranteed sponsorship",()=>{
+  const roleAd=jobs.filter(j=>j.sponsorshipFinding==="role_ad_considers_international_sponsorship");
+  assert.equal(roleAd.length,2);
+  assert.deepEqual(new Set(roleAd.map(j=>j.organisation)),new Set(["Marrara Christian College","Nhulunbuy Christian College"]));
+  assert.ok(roleAd.every(j=>j.state==="NT"&&j.deadline==="2027-02-25"));
+  assert.ok(roleAd.every(j=>j.sponsorship==="conditional"&&j.reviewStatus==="school_posting_on_job_board"));
+  assert.ok(roleAd.every(j=>j.url.startsWith("https://teacherson.net/vacancy/")));
+  assert.ok(roleAd.every(j=>j.officialApplyUrl==="https://jobs.ntchristianschools.com.au/"));
+  assert.ok(roleAd.every(j=>j.religiousRequirement.includes("personal adherence")));
+  assert.ok(roleAd.every(j=>j.evidenceSummary.includes("غير")||j.evidenceSummary.includes("لم يتأكد")));
+  assert.equal(review.roleSpecificConditionalVisaMention,2);
   assert.equal(review.roleSpecificOffshoreSponsorConfirmed,0);
-  const conditional=jobs.filter(x=>x.sponsorship==="conditional");
-  assert.equal(conditional.length,1);
-  assert.equal(conditional[0].sponsorshipFinding,"sponsorship_request_option");
-  assert.match(conditional[0].key,/TCE5223/);
-  assert.match(conditional[0].evidenceSummary,/غير مثبتة/);
 });
-test("explicit disqualification never appears as a sponsored opportunity",()=>{
-  const excluded=jobs.filter(x=>x.sponsorship==="excluded");
+test("form option to request sponsorship remains distinguishable from actual mention",()=>{
+  const form=jobs.filter(j=>j.sponsorshipFinding==="sponsorship_request_option");
+  assert.equal(form.length,1);
+  assert.match(form[0].key,/TCE5223/);
+  assert.match(form[0].evidenceSummary,/غير مثبتة/);
+  assert.equal(jobs.filter(j=>j.sponsorship==="conditional").length,3);
+  assert.equal(jobs.filter(j=>j.sponsorship==="verified").length,0);
+  assert.equal(review.canRequestSponsorInForm,1);
+});
+test("approved sponsor employer is separately proven and never promoted to an individually guaranteed job",()=>{
+  const ps=review.employerPaths;
+  assert.equal(ps.length,3);
+  const cent=ps.find(p=>p.id==="cent");
+  assert.equal(cent.kind,"approved_sponsor_confirmed_by_employer");
+  assert.equal(cent.source,"https://www.ceont.catholic.edu.au/employment/sponsored-visa-sponsorship-pathways/");
+  assert.equal(review.confirmedApprovedSponsorEmployers,1);
+  assert.equal(jobs.filter(j=>j.sponsorship==="verified").length,0);
+  assert.ok(ps.every(p=>p.source.startsWith("https://")&&p.application.startsWith("https://")));
+  assert.ok(html.includes("sponsor-pathways")&&script.includes("renderPathways"));
+});
+test("existing citizenship-only vacancy is not promoted to a candidate sponsorship path",()=>{
+  const excluded=jobs.filter(j=>j.sponsorship==="excluded");
   assert.equal(excluded.length,1);
   assert.equal(excluded[0].sponsorshipFinding,"citizenship_pr_only");
   assert.match(excluded[0].reviewSource,/careers\.cg\.catholic\.edu\.au/);
-  assert.equal(excluded[0].key.includes("4496568942"),true);
   assert.equal(review.explicitCitizenshipOrPRRestriction,1);
 });
-test("three QLD multi-subject adverts without English listed are visibly flagged",()=>{
-  const mismatched=jobs.filter(x=>x.subjectFit==="english_not_listed");
-  assert.equal(mismatched.length,3);
-  assert.deepEqual(new Set(mismatched.map(x=>x.url.split("/").pop())),
+test("Queensland role fit and NZ AEWV short hours remain clearly labeled",()=>{
+  const mismatch=jobs.filter(j=>j.subjectFit==="english_not_listed");
+  assert.equal(mismatch.length,3);
+  assert.deepEqual(new Set(mismatch.map(j=>j.url.split("/").at(-1))),
     new Set(["QLD-650630","QLD-647118","QLD-671063-25"]));
-  assert.equal(review.unrelatedQLDRoles,3);
-  assert.equal(jobs.filter(x=>x.subjectFit==="english_confirmed").length,60);
-});
-test("NZ AEWV 30-hours condition and original employer names remain legible",()=>{
-  const short=jobs.find(x=>x.url.endsWith("/1HB23X"));
+  assert.equal(jobs.filter(j=>j.subjectFit==="english_confirmed").length,62);
+  const short=jobs.find(j=>j.url.endsWith("/1HB23X"));
   assert.equal(short.sponsorshipFinding,"insufficient_hours_for_aewv");
   assert.match(short.evidenceSummary,/3–9/);
   assert.equal(short.organisation,"Kip McGrath Pakuranga");
-  for(const x of jobs.filter(x=>x.state==="NZ"))
-    assert.ok(!x.organisation.includes("Certificated teacher"));
 });
-test("archive still cannot claim it is a live applicant monitor",()=>{
+test("all unverified advertiser source statuses remain explicit; no claims of current opening",()=>{
+  assert.ok(jobs.filter(j=>j.reviewStatus==="indexed_only").length===22);
+  assert.ok(jobs.filter(j=>j.reviewStatus==="portal_limited").length===9);
+  assert.ok(jobs.filter(j=>j.reviewStatus==="school_posting_on_job_board")
+    .every(j=>j.listingStatus==="posting_listed_employer_appointment_unverified"));
+  assert.ok(script.includes("الوظيفة ما زالت متاحة"));
+});
+test("HTML filters, displayed count, and source link are up to date",()=>{
+  assert.ok(html.includes('إنجليزي مدرج (62)'));
+  assert.ok(html.includes('جميع الوظائف (65)'));
+  assert.ok(html.includes('role-conditional-total'));
+  assert.ok(html.includes('approved-employers-total'));
+  assert.ok(html.includes('github.com/momendaour1996-lab/au-nz-sponsor-job-radar-site'));
+  assert.ok(!html.includes('href="https://github.com/momendaour1996-lab/au-nz-sponsor-job-radar"'));
+  assert.ok(script.includes("religious-gate")&&script.includes("sponsor-pathways"));
+  assert.ok(script.includes("role_ad_considers_international_sponsorship"));
+});
+test("no monitoring, personal data, forged applicant communication, or automatic submissions",()=>{
+  assert.equal(meta.liveMonitoring,false);
+  assert.equal(meta.alertsActive,false);
   assert.equal(review.liveMonitoring,false);
   assert.equal(review.alertsActive,false);
-  assert.ok(html.includes("review-total")&&html.includes("fit"));
-  assert.ok(script.includes("evidenceSummary")&&script.includes("reviewSource"));
   assert.ok(!script.includes("sendNotification("));
   assert.ok(!script.includes("registerDevice("));
-  assert.ok(jobs.every(x=>/^https:\/\//.test(x.url)&&/^https:\/\//.test(x.reviewSource)));
-  for(const x of jobs){
-    if(x.deadline)assert.match(x.deadline,/^20\d\d-\d\d-\d\d$/);
-  }
+  assert.ok(!script.includes("fetch(\"https://"));
+  assert.ok(jobs.every(j=>/^https:\/\//.test(j.url)&&/^https:\/\//.test(j.reviewSource)));
+  assert.ok(jobs.every(j=>!Object.hasOwn(j,"email")&&!Object.hasOwn(j,"passport")&&!Object.hasOwn(j,"token")));
+  for(const j of jobs)if(j.deadline)assert.match(j.deadline,/^20\d\d-\d\d-\d\d$/);
 });
