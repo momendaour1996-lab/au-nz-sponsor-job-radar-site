@@ -34,3 +34,11 @@
 .audit-indicators{gap:6px}
 @media(max-width:960px){.path-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.path-grid{grid-template-columns:1fr}.path-card{padding:16px}.verified-programs{margin-bottom:22px}}
+
+/* These warnings describe limits of independently checked job availability and immigration eligibility. */
+.official-board-warning{background:#fff7e8;border:1px solid #ead6b2;border-right:4px solid #b67f38;color:#785823;padding:10px 13px;border-radius:7px;font-size:11px;line-height:1.85;margin:10px 0}
+.path-current-role{border-top:1px solid #d9e7e5;padding:12px 0 6px;margin-top:12px}
+.path-role-title{display:block;color:#115f68;font-weight:850;font-size:12px;line-height:1.8;margin:6px 0;text-decoration:underline;text-underline-offset:3px}
+.path-current-role p{font-size:10px;line-height:1.85;margin:3px 0 8px}
+.eligibility-warning,.path-current-role .eligibility-warning{background:#fff4e4;border:1px solid #efd5af;border-right:3px solid #a87338;padding:10px 12px;border-radius:7px;font-size:10px;color:#79572b;line-height:1.85;margin:9px 0}
+.path-card .review-link{font-size:10px;line-height:1.7;margin:0 0 10px}
