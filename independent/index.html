@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#123b4d">
+ <title>نسخة مستقلة للقراءة فقط | AU + NZ Sponsor Job Radar</title>
+ <meta name="description" content="عرض مستقل للقراءة فقط لبيانات وظائف معلمي الإنجليزية على GitHub Pages، بدون مراقبة أو إشعارات أو تقديم تلقائي">
+ <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+ <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap head"><div><b dir="ltr">AU + NZ SPONSOR JOB RADAR</b><span>نسخة Convex المستقلة — قراءة فقط</span></div><nav><a href="../">الأرشيف المدقق</a><a href="../live/">الرادار الحي (الخادم القديم)</a></nav></div></header>
+<main class="wrap">
+ <section class="hero"><span class="eyebrow">INDEPENDENT READ-ONLY SNAPSHOT</span>
+  <h1>فرص التدريس من قاعدة مستقلة، دون تغيير بياناتك.</h1>
+  <p>تقرأ هذه الصفحة من بيئة Convex مستقلة وتعمل من GitHub Pages. لا تتصل بالحسابات الشخصية، ولا تطلب أذونات، ولا ترسل تنبيهات أو طلبات، ولا تشغّل أي مهام مجدولة.</p>
+  <div class="notice">آخر فحص تطابق موثق بين الخادمين: 7 ديسمبر 2026 (71/71 سجلًا). <strong>هذا تاريخ تحقق سابق، وليس ضمان مزامنة مستمرة أو رصد حي.</strong></div>
+  <div class="stats"><article><strong id="total">—</strong><span>سجلات محمّلة</span></article><article><strong id="matching">—</strong><span>وظائف مطابقة للفلاتر</span></article><article><strong id="sponsor">—</strong><span>إشارات رعاية غير مضمونة</span></article></div>
+  <p class="meta" id="snapshotDate">جارٍ جلب حالة آخر فحص محفوظ...</p>
+ </section>
+ <section class="panel" id="jobs"><div class="panelhead"><div><h2>قائمة الوظائف</h2><p>أظهر إعلانات الإنجليزية غير الابتدائية أولًا. تحقق بنفسك من الشاغر والسبونسر في صفحة الجهة.</p></div><button id="refresh" type="button">تحديث القراءة الآن</button></div>
+  <div class="filters"><label><input type="checkbox" id="englishOnly" checked>عناوين إنجليزية غير ابتدائية فقط</label><select id="sponsorFilter" aria-label="حالة الرعاية"><option value="signals" selected>إشارات رعاية فقط</option><option value="all">جميع حالات الرعاية</option><option value="conditional">الرعاية المشروطة</option><option value="verified">رعاية إعلان مدققة — لا تعني قبولًا</option><option value="unknown">رعاية غير مثبتة</option></select><select id="country" aria-label="الدولة"><option value="all">أستراليا ونيوزيلندا</option><option value="AU">أستراليا</option><option value="NZ">نيوزيلندا</option></select><input id="search" type="search" placeholder="بحث بعنوان الوظيفة أو المدرسة" aria-label="بحث الوظائف"></div>
+  <p id="status" class="status" role="status">جارٍ قراءة قاعدة البيانات المستقلة...</p><div id="list" class="list"></div>
+ </section>
+ <footer>لا مراقبة دورية · لا Web Push · لا تقديمات · لا بيانات دخول · لا تغيير في خادم الإنتاج. <a href="../live/">ارجع إلى المصدر الحي التجريبي</a></footer>
+</main>
+<script type="module" src="./app.mjs?v=1"></script>
+</body></html>
