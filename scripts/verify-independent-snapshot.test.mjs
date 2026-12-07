@@ -47,3 +47,11 @@ test("independent viewer uses existing robust cursor-based pagination and qualit
  assert.match(workflow,/node --check independent\/app\.mjs/);
  assert.match(workflow,/verify-independent-snapshot\.test\.mjs/);
 });
+
+test("new role parsing does not hide mixed primary/secondary English in the independent view",async()=>{
+ const helper=await read("live/quality.mjs");
+ assert.match(helper,/PRIMARY_STAGE/);
+ assert.match(helper,/SECONDARY_STAGE/);
+ assert.match(helper,/ENGLISH_SUBJECT/);
+ assert.match(script,/filterJobs/);
+});

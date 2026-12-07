@@ -4,11 +4,16 @@
  */
 export const PAGE_SIZE=50;
 export const FIRST_LOAD_LIMIT=500;
-const ENGLISH_SUBJECT=/\b(?:english|literature|literacy|eal\/?d|esl|language arts)\b/i;
-const PRIMARY_ONLY=/\b(?:primary|kindergarten|preschool|early childhood|elementary|early years)\b/i;
+// Mirrors the source-scanner's documented subject/age-stage rules.
+const ENGLISH_SUBJECT=/\b(?:english|literacy|literature|language arts|eal\/?d|eal|esl)\b/i;
+const TEACHING_ROLE=/\b(?:teacher|teaching|educator|instructor|secondary|high school|senior school|head of|faculty)\b/i;
+const EXCLUDED_ROLE=/\b(?:assistant|school officer|teacher aide|relief only|principal religious|kindergarten|preschool|early childhood|tutor)\b/i;
+const PRIMARY_STAGE=/\b(?:primary|elementary|junior primary|early years)\b/i;
+const SECONDARY_STAGE=/\b(?:secondary|high school|senior school|years?\s*(?:7|8|9|10|11|12))\b/i;
 export function englishSecondaryMatch(job){
   const title=String(job?.title??"");
-  return ENGLISH_SUBJECT.test(title)&&!PRIMARY_ONLY.test(title);
+  return ENGLISH_SUBJECT.test(title)&&TEACHING_ROLE.test(title)&&
+    !EXCLUDED_ROLE.test(title)&&!(PRIMARY_STAGE.test(title)&&!SECONDARY_STAGE.test(title));
 }
 export function filterJobs(jobs,filters={},now=Date.now()){
   const term=String(filters.term??"").trim().toLocaleLowerCase();
