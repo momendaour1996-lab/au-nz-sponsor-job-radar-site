@@ -1,0 +1,19 @@
+{
+  "name": "AU + NZ Sponsor Job Radar",
+  "short_name": "AU NZ Radar",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f9fb",
+  "theme_color": "#123b4d",
+  "icons": [
+    {
+      "src": "../favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ]
+}
