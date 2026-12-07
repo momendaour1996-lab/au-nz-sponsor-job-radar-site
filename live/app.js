@@ -21,8 +21,15 @@ function url(raw){try{let x=new URL(raw);return x.protocol==="https:"&&!x.userna
 function feedback(msg,bad=false,id="pushMessage"){put(id,msg);$(id).classList.toggle("error",bad);}
 function myDevice(){try{let v=JSON.parse(localStorage.getItem(STORE)||"null");if(v&&v.id&&v.secret)return v;v={id:crypto.randomUUID(),secret:crypto.randomUUID(),registered:false};localStorage.setItem(STORE,JSON.stringify(v));return v}catch{return{id:crypto.randomUUID(),secret:crypto.randomUUID(),registered:false}}}
 function accountArgs(){return legacy?{deviceId:device.id}:{deviceId:device.id,deviceSecret:device.secret};}
+function accountExtras(path, extras){
+ if(!legacy)return extras;
+ const keys=path==="radar:registerDevice"?["endpoint","p256dh","auth","includeUnknown","stateFilter"]:
+  path==="radar:setPreferences"?["enabled","includeUnknown","stateFilter"]:[];
+ const safe={};for(const k of keys)if(Object.prototype.hasOwnProperty.call(extras,k))safe[k]=extras[k];
+ return safe;
+}
 async function accountCall(path,extras={},kind="query"){
- try{return await call(path,{...accountArgs(),...extras},kind);}
+ try{return await call(path,{...accountArgs(),...accountExtras(path,extras)},kind);}
  catch(e){
   // Original Macaly backend may predate GitHub's newer deviceSecret check.
   // The fallback is for that deployed legacy schema only; never guess credentials.
@@ -129,12 +136,12 @@ async function enable(){
   const data=sub.toJSON();
   const r=await accountCall("radar:registerDevice",{endpoint:sub.endpoint,p256dh:data.keys?.p256dh||"",auth:data.keys?.auth||"",...selected()},"mutation");
   if(!r.ok)throw Error(r.reason||"رفض الخادم تسجيل الاشتراك");
-  active=true;device.registered=true;try{localStorage.setItem(STORE,JSON.stringify(device));}catch{}feedback("تم تسجيل هذا الجهاز في الرادار. اضغط اختبار الإشعار ثم تحقق من وصوله فعليًا.");
+  active=true;device.registered=true;try{localStorage.setItem(STORE,JSON.stringify(device));}catch{}feedback("تم تسجيل هذا الجهاز في الرادار. اضغط اختبار الإشعار ثم تحقق من وصوله فعليًا. الخادم الحالي يدعم فلاتر الولايات ورؤية السبونسر فقط؛ فلاتر الكلمات لا تُطبّق على التنبيهات.");
  }catch(e){feedback(String(e.message||e),true);}finally{busy=false;stateUI();}
 }
 async function savePrefs(){
  if(!active||busy)return;busy=true;stateUI();
- try{let r=await accountCall("radar:setPreferences",{enabled:true,...selected()},"mutation");feedback(r?"حُفظت الفلاتر على الخادم.":"فشل حفظ الفلاتر.",!r);}
+ try{let r=await accountCall("radar:setPreferences",{enabled:true,...selected()},"mutation");feedback(r?(legacy?"حُفظت فلاتر الولايات وإظهار السبونسر غير المثبت فقط؛ فلترة الكلمات وخيار الرعاية المثبتة غير مدعومين بالإشعارات في الخادم الحالي.":"حُفظت الفلاتر على الخادم."):"فشل حفظ الفلاتر.",!r);}
  catch(e){feedback(e.message,true);}finally{busy=false;stateUI();}
 }
 async function testPush(){
