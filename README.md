@@ -1,5 +1,13 @@
 # AU + NZ Sponsor Job Radar — audited public archive
 
+## Live beta (separate from the audited archive)
+
+**[Open live AU + NZ radar on GitHub Pages](https://momendaour1996-lab.github.io/au-nz-sponsor-job-radar-site/live/)**
+
+The `/live/` subpath is a separate, installable PWA connected to the existing Macaly-managed Convex radar. It displays the live job feed and source health, and contains Web Push registration and test controls. The connection/feed were confirmed in original Opera on 7 December 2026 (71 database listings; 16 sources logged, 5 recently matched). **Actual iPhone/Windows push delivery is not yet verified, and the production backend is not independently migrated.** SEEK/Indeed and other blocked sources are not guaranteed. [Current verification and blockers](live/STATUS.md).
+
+The website root `/` remains a read-only, audited archive and is not a live notification service. No original archive data or active notifications were replaced.
+
 **[Open the published website](https://momendaour1996-lab.github.io/au-nz-sponsor-job-radar-site/)**
 
 Public, read-only Arabic dashboard for archived secondary English teacher vacancies in Australia and New Zealand, audited 7 December 2026. It is **not** a live vacancy monitor, notification service, or employer application service.
