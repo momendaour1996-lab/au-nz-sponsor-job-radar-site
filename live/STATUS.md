@@ -28,3 +28,16 @@ Verified 7 December 2026. Original public archive and its audited dataset remain
 - Independent Convex hosting and current source test coverage remain outstanding before any Macaly deletion.
 
 **Do not describe the live beta as complete independent hosting, full support for all job sites or verified instant iPhone notifications.**
+
+
+## One-time frontend corrective release — 7 December 2026
+
+**Scope: GitHub Pages `/live/` display and non-mutating client-side filters only.** The existing Convex backend, cron, saved device registrations, subscriptions, PushManager, SW, employer applications and archive were **not modified**. No additional scheduled scans, future notifications, job applications or outbound emails were initiated.
+
+- **Accurate pagination:** The previous frontend only read the first 50 database results, while the headline showed the server count (e.g. 71). The new frontend loads successive pages up to a **500-record safety cap** per refresh, checks cursor progression, removes duplicates and reports loaded records separately from the count supplied by the server. It displays a "Load more" button if more pages exist; no guarantee that the server's cumulative count equals the exact current count is inferred.
+- **Strict display defaults:** The browser now defaults to notices whose titles mention English/Literature/Literacy/EALD and are not primary-only, AND whose backend sponsor flag is "conditional" or "verified". Users can explicitly switch to all roles, all sponsorship statuses, other regions, or other date windows. This is **only a browser filter**: it is NOT an employer sponsorship assessment and does not implement a verified-only push filter on the backend.
+- **Alert preferences:** The previously checked "include unknown sponsor" preference is unchecked for new visitors. Previously saved device subscriptions/preferences remain unchanged. New push registrations still require a direct user click and browser permission, and receipt remains unverified.
+- **Honest source status:** `initialized` alone is no longer displayed as proof of active scanning. A recent attempt and at least one checked source are required before the dashboard labels a cycle recent; per-source matching remains distinct from full search coverage. Current jobs and source availability are not independently checked by this code.
+- **Quality:** Automated pure logic tests check two-page 71-row retrieval, bounded cursors, stalled/malformed pagination failures, English-only subject matching, sponsorship and regional filters, stale scanner status, and absence of unauthorized device activation. Existing 13 role-evidence regression tests are retained, and the CI workflow now validates the real live client ES module. Review the GitHub workflow run and actual Opera Neon rendering before marking the release PASS.
+
+**Remaining HOLD:** iPhone/Opera Web Push delivery, complete primary-source coverage, independently hosted backend, role-specific sponsorship for the individual offshore English teacher, closed/expired vacancy verification, and controlled end-to-end portal application.

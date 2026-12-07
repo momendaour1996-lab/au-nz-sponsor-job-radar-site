@@ -18,7 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate standalone site JavaScript
-        run: node --check app.js
-      - name: Validate 63 role evidence records and page labels
-        run: node --test scripts/verify-audit.test.mjs
+      - name: Validate archive and live-site JavaScript syntax
+        run: |
+          node --check app.js
+          node --check live/quality.mjs
+          node --input-type=module --check < live/app.js
+      - name: Verify role evidence and real-live-feed pagination/filter logic
+        run: node --test scripts/verify-audit.test.mjs scripts/verify-live-quality.test.mjs
