@@ -15,7 +15,8 @@ export function filterJobs(jobs,filters={},now=Date.now()){
   return jobs.filter(j=>{
     if(!j||j.sponsorship==="excluded")return false;
     if(filters.englishOnly&& !englishSecondaryMatch(j))return false;
-    if(filters.sponsor&&filters.sponsor!=="all"&&j.sponsorship!==filters.sponsor)return false;
+    if(filters.sponsor==="signals"&&!["conditional","verified"].includes(j.sponsorship))return false;
+    if(filters.sponsor&&filters.sponsor!=="all"&&filters.sponsor!=="signals"&&j.sponsorship!==filters.sponsor)return false;
     if(filters.country&&filters.country!=="all"&&(j.state==="NZ"?"NZ":"AU")!==filters.country)return false;
     if(filters.hours&&filters.hours!=="all"){
       const seen=Number(j.firstSeenAt);

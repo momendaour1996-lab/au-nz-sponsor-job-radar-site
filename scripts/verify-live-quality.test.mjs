@@ -61,6 +61,7 @@ test("country, sponsorship, freshness and search respect exact user-level filter
    mk("English Literature Teacher NZ","verified","NZ",1000),mk("Senior Maths Teacher","verified","NZ",1000)];
  assert.equal(filterJobs(roles,{englishOnly:true}).length,3);
  assert.equal(filterJobs(roles,{englishOnly:true,sponsor:"conditional"}).length,1);
+ assert.equal(filterJobs(roles,{englishOnly:true,sponsor:"signals"}).length,2);
  assert.equal(filterJobs(roles,{englishOnly:true,country:"NZ"}).length,1);
  assert.equal(filterJobs(roles,{englishOnly:true,term:"QLD"}).length,1);
  assert.equal(filterJobs(roles,{englishOnly:true,hours:"24"},1000+25*3600000).length,0);
@@ -88,6 +89,7 @@ test("initialized alone never proves that a scanner is currently operational",()
 });
 test("live page explicitly scopes counts and labels notifications as unverified",()=>{
  assert.match(html,/id="loadedScope"/);
+ assert.match(html,/option value="signals" selected/);
  assert.match(html,/id="englishOnly" checked/);
  assert.match(html,/type="module" src="\.\/app\.js\?v=5"/);
  assert.match(html,/id="includeUnknown"/);

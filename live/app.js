@@ -70,7 +70,7 @@ function renderJobs(){
  });
  put("visibleCount",list.length);
  const scope=more?" (لم تُحمّل جميع صفحات قاعدة البيانات)":" (جميع الصفحات محمّلة)";
- feedback(list.length+" وظيفة مطابقة من "+jobs.length+" سجل محمّل، والإجمالي في قاعدة البيانات "+totalInDb+scope+". تاريخ الاكتشاف ليس تاريخ النشر.",false,"feedStatus");
+ feedback(list.length+" وظيفة مطابقة من "+jobs.length+" سجل محمّل، والإجمالي الذي يبلّغه الخادم "+totalInDb+scope+". تاريخ الاكتشاف ليس تاريخ النشر.",false,"feedStatus");
  const box=$("jobList");box.replaceChildren();
  for(const j of list){
   const article=elem("article","job"),main=elem("div");
