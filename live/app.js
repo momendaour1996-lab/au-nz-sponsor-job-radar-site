@@ -27,8 +27,14 @@ async function accountCall(path,extras={},kind="query"){
   // Original Macaly backend may predate GitHub's newer deviceSecret check.
   // The fallback is for that deployed legacy schema only; never guess credentials.
   const message=String(e.message||"");
-  if(!legacy&&(/extra field|unexpected field|not allowed|invalid argument|Object contains/i.test(message))&&/deviceSecret/i.test(message)){
-   legacy=true;return call(path,{deviceId:device.id,...extras},kind);
+  if(!legacy&&(path==="radar:getDevice"||((/extra field|unexpected field|not allowed|invalid argument|Object contains/i.test(message))&&/deviceSecret/i.test(message)))){
+   // Some old deployments conceal schema errors behind a generic Server Error.
+   // Probe legacy shape once; only retain fallback if the call really succeeds.
+   try{
+     const response=await call(path,{deviceId:device.id,...extras},kind);
+     legacy=true;
+     return response;
+   }catch{}
   }
   throw e;
  }
