@@ -68,6 +68,32 @@
       "source": "https://www.ntchristianschools.com.au/careers/",
       "application": "https://jobs.ntchristianschools.com.au/",
       "note": "The two English teacher advertisements say visa sponsorship may be considered for international applicants. Employer policy includes compulsory personal Christian belief and practice requirements; availability remains to be independently confirmed. بفحص صفحة الوظائف الرسمية يوم 7 ديسمبر لم يظهر مسمى الوظيفتين في القائمة العامة، رغم استمرار ظهور إعلانيهما في Teachers On Net. لا يُستنتج من ذلك أن الشاغرين أُغلقا."
+    },
+    {
+      "id": "ballarat",
+      "name": "Catholic Education Ballarat — DOBCEL",
+      "kind": "institution_publicly_offers_visa_sponsorship",
+      "source": "https://www.dobcel.catholic.edu.au/careers/international-employment",
+      "application": "https://careers.dobcel.catholic.edu.au/jobs/search",
+      "note": "الموقع الرسمي يعلن فرص تدريس للمعلمين الدوليين في 62 مدرسة ابتدائية وثانوية بغرب فيكتوريا، ويعرض رعاية تأشيرة 482 للمرشحين المؤهلين. يطلب AITSL لبعض المؤهلات الأجنبية، وشروط الدراسة والتدريب العملي وتسجيل VIT. لم يثبت توفر شاغر إنجليزي محدد بهذه الرعاية في قائمة الوظائف الحالية؛ لا توجد موافقة فردية أو ضمان.",
+      "eligibilitySource": "https://www.dobcel.catholic.edu.au/careers/international-employment",
+      "visaPathway": "482 Skills in Demand",
+      "advertisesOffshoreRecruitment": true,
+      "individualEnglishVacancyVerified": false,
+      "reviewedAt": "2026-12-07",
+      "disambiguation": "Sponsorship program for eligible international teachers; no specific English position verified"
+    },
+    {
+      "id": "acteducation",
+      "name": "ACT Education Directorate — المدارس الحكومية في كانبرا",
+      "kind": "government_individual_sponsorship_policy",
+      "source": "https://www.jobs.act.gov.au/how-we-hire/gazettes/view-gazette?assetId=3173990",
+      "application": "https://www.jobs.act.gov.au/jobs/education",
+      "note": "إعلانات حكومية حديثة تؤكد أن Business Sponsorship ممكن ويُقيّم فرديًا، مع استحقاقات انتقال دولية حسب الوظيفة. المعلومة مثبتة لوظائف PHE/Outdoor Education وليس منها وظيفة إنجليزي جديدة مؤكدة. مطلوب مؤهل تدريس وتسجيل TQI وWWVP وحقوق عمل عند التعيين، ولا يوجد إثبات بموافقة رعاية لك.",
+      "advertisesOffshoreRecruitment": true,
+      "individualEnglishVacancyVerified": false,
+      "reviewedAt": "2026-12-07",
+      "disambiguation": "Government individual case-by-case eligibility, not a confirmed English vacancy"
     }
   ],
   "latestEmployerBoardCheckAt": "2026-12-07",
@@ -77,5 +103,14 @@
   "officialBoardNotListedRoleCount": 2,
   "sponsorshipProcessConflict": "Catholic Education NT official visa sponsorship pathway welcomes overseas candidates, but Register Your Interest page says overseas applicants must hold valid Australian working visa. Both claims retained; no inferred eligibility.",
   "employerBoardDirectSource": "https://jobs.ntchristianschools.com.au/",
-  "roleStatusQualification": "Employer listing absence in one publicly accessible board snapshot does not prove that the job is closed; job board advertisements remain visible, but employer availability is unconfirmed."
+  "roleStatusQualification": "Employer listing absence in one publicly accessible board snapshot does not prove that the job is closed; job board advertisements remain visible, but employer availability is unconfirmed.",
+  "employerProgramsAdvertiseSponsorship": 2,
+  "employerProgramsAdvertisingIndividualAssessment": 2,
+  "officialSponsorRoutesReviewedAt": "2026-12-07",
+  "officialSponsorRoutesEvidence": [
+    "https://www.ceont.catholic.edu.au/employment/sponsored-visa-sponsorship-pathways/",
+    "https://www.dobcel.catholic.edu.au/careers/international-employment",
+    "https://www.jobs.act.gov.au/how-we-hire/gazettes/view-gazette?assetId=3173990"
+  ],
+  "employerPathsClarification": "Of five distinct organizational pathways: CENT explicitly states approved sponsor status; Ballarat explicitly advertises sponsorship for eligible international teachers but no formal approved-sponsor register checked; ACT and NT Government assess sponsorship per job; NT Christian adverts may consider it. None individually guarantees an offshore English teaching position."
 }

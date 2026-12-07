@@ -101,14 +101,18 @@ function makeJob(job){
 function renderPathways(paths){
   const root=el("sponsor-pathways");if(!root)return;
   root.replaceChildren();
-  const allowed=new Set(["cent","ntgovernment","ntchristian"]);
-  for(const p of paths){
-    if(!p||!allowed.has(p.id))continue;
+  const allowed=new Set(["cent","ballarat","acteducation","ntgovernment","ntchristian"]);
+  const order={cent:0,ballarat:1,acteducation:2,ntgovernment:3,ntchristian:4};
+  for(const p of paths.filter(p=>p&&allowed.has(p.id)).sort((a,b)=>order[a.id]-order[b.id])){
     const card=node("article","path-card");
-    const label=p.kind==="approved_sponsor_confirmed_by_employer"?"جهة تؤكد اعتمادها لرعاية التأشيرات":
+    const label=p.kind==="approved_sponsor_confirmed_by_employer"?"جهة تؤكد صفة السبونسر المعتمد رسميًا":
+      p.kind==="institution_publicly_offers_visa_sponsorship"?"صاحب عمل يعلن توفير رعاية 482 للمؤهلين — لا ضمان لوظيفة إنجليزي":
+      p.kind==="government_individual_sponsorship_policy"?"جهة حكومية تؤكد تقييم السبونسر فرديًا — ليس شاغر إنجليزي":
       p.kind==="school_discretion_policy"?"سياسة حكومية: قرار كل مدرسة منفصل":
       "إعلانات مدرسية تذكر دراسة الرعاية";
     card.append(node("span","path-type",label),node("h3","",p.name),node("p","",p.note));
+    if(p.individualEnglishVacancyVerified===false)
+      card.append(node("p","audit-grade","تحقق صريح: لم تُثبت وظيفة تدريس إنجليزي فردية بالرعاية لدى هذه الجهة."));
     const urls=node("div","path-links");
     for(const [caption,url] of [["المصدر الرسمي ↗",p.source],["مسار التوظيف ↗",p.application]]){
       if(!safeHref(url))continue;
@@ -202,6 +206,7 @@ async function start(){
     el("request-total").textContent=String(jobs.filter(x=>x.sponsorship==="conditional").length);
     el("role-conditional-total").textContent=String(jobs.filter(x=>x.sponsorshipFinding==="role_ad_considers_international_sponsorship").length);
     el("approved-employers-total").textContent=String(audit.confirmedApprovedSponsorEmployers);
+    el("program-total").textContent=String(audit.employerProgramsAdvertiseSponsorship||0);
     renderPathways(audit.employerPaths||[]);
     el("excluded-total").textContent=String(jobs.filter(x=>x.sponsorship==="excluded").length);
     el("mismatch-total").textContent=String(jobs.filter(x=>x.subjectFit==="english_not_listed").length);

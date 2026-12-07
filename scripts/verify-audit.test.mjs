@@ -48,7 +48,7 @@ test("form option to request sponsorship remains distinguishable from actual men
 });
 test("approved sponsor employer is separately proven and never promoted to an individually guaranteed job",()=>{
   const ps=review.employerPaths;
-  assert.equal(ps.length,3);
+  assert.equal(ps.length,5);
   const cent=ps.find(p=>p.id==="cent");
   assert.equal(cent.kind,"approved_sponsor_confirmed_by_employer");
   assert.equal(cent.source,"https://www.ceont.catholic.edu.au/employment/sponsored-visa-sponsorship-pathways/");
@@ -142,4 +142,37 @@ test("none of the NT Christian School roles has falsely been called closed or co
   assert.ok(!nt.some(j=>j.sponsorship==="excluded"||j.sponsorship==="verified"));
   assert.ok(nt.every(j=>!Object.hasOwn(j,"statusClosed")&&!Object.hasOwn(j,"statusOpen")));
   assert.equal(meta.liveMonitoring,false);
+});
+
+test("official Ballarat sponsorship programme and ACT case-by-case policy are strictly separate from a confirmed English role",()=>{
+  assert.equal(review.employerPaths.length,5);
+  const ids=new Set(review.employerPaths.map(p=>p.id));
+  assert.deepEqual(ids,new Set(["cent","ballarat","acteducation","ntgovernment","ntchristian"]));
+  const ballarat=review.employerPaths.find(p=>p.id==="ballarat");
+  assert.equal(ballarat.kind,"institution_publicly_offers_visa_sponsorship");
+  assert.equal(ballarat.source,"https://www.dobcel.catholic.edu.au/careers/international-employment");
+  assert.equal(ballarat.application,"https://careers.dobcel.catholic.edu.au/jobs/search");
+  assert.equal(ballarat.individualEnglishVacancyVerified,false);
+  assert.equal(ballarat.advertisesOffshoreRecruitment,true);
+  const act=review.employerPaths.find(p=>p.id==="acteducation");
+  assert.equal(act.kind,"government_individual_sponsorship_policy");
+  assert.match(act.source,/www\.jobs\.act\.gov\.au\/how-we-hire\/gazettes/);
+  assert.equal(act.individualEnglishVacancyVerified,false);
+  assert.equal(review.confirmedApprovedSponsorEmployers,1);
+  assert.equal(review.employerProgramsAdvertiseSponsorship,2);
+  assert.equal(review.roleSpecificOffshoreSponsorConfirmed,0);
+  assert.equal(jobs.filter(j=>j.sponsorship==="verified").length,0);
+  assert.equal(jobs.length,65);
+});
+test("new official sponsor pathways render without claiming confirmed roles or starting schedules",()=>{
+  assert.ok(script.includes('"ballarat"')&&script.includes('"acteducation"'));
+  assert.ok(script.includes("individualEnglishVacancyVerified===false"));
+  assert.ok(html.includes('id="program-total"'));
+  assert.ok(html.includes('id="approved-employers-total"'));
+  assert.ok(html.includes('href="./live/"'));
+  assert.ok(html.includes("الرادار الحي (تجريبي)"));
+  assert.ok(!script.includes("navigator.serviceWorker.register("));
+  assert.ok(!script.includes("setInterval("));
+  assert.ok(!script.includes("sendNotification("));
+  assert.ok(review.employerPaths.every(p=>p.source.startsWith("https://")&&p.application.startsWith("https://")));
 });
