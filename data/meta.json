@@ -1,1 +1,10 @@
-{"count":63,"sourceSnapshotAt":1796588075758,"generatedAt":1796594853760,"liveMonitoring":false,"alertsActive":false,"source":"Backed-up public jobs; no live employer feed"}
+{
+  "count": 65,
+  "sourceSnapshotAt": 1796588075758,
+  "generatedAt": 1796594853760,
+  "liveMonitoring": false,
+  "alertsActive": false,
+  "source": "63 original public archived jobs plus two 2027 NT school job-board postings reviewed 7 Dec 2026. No live monitoring.",
+  "newVacanciesReviewedAt": "2026-12-07",
+  "newVacanciesFromPublisher": 2
+}

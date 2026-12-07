@@ -4,9 +4,10 @@ const KEY="au-radar-archive-saved-v1";
 const stages={saved:"محفوظة",sponsorship_check:"التحقق من السبونسر",
   documents_prepared:"تجهيز الأوراق",portal_ready:"جاهز لفتح البوابة",
   awaiting_approval:"بانتظار الموافقة على التقديم"};
-const labels={verified:"رعاية فردية مثبتة",conditional:"خيار طلب الرعاية — غير مضمون",unknown:"السبونسر غير مثبت",excluded:"شرط الأهلية لا ينطبق"};
+const labels={verified:"رعاية فردية مثبتة",conditional:"دراسة أو طلب رعاية — غير مضمونة",unknown:"السبونسر غير مثبت",excluded:"شرط الأهلية لا ينطبق"};
 const reviewLabels={indexed_only:"بيانات من فهرس وسيط؛ القراءة المباشرة محجوبة",
   platform_listing_read:"إعلان منصة عامة؛ تحقق المدرسة غير مكتمل",
+  school_posting_on_job_board:"إعلان منشور باسم المدرسة في منصة توظيف؛ استمرار الشاغر لدى المدرسة غير مؤكد",
   publisher_page_read:"تمت قراءة الإعلان الرسمي للجهة",
   portal_limited:"بوابة الوظيفة لم تعرض تفاصيل كافية",
   board_listing_only:"قائمة وظائف دون تأكيد فردي للرعاية"};
@@ -46,7 +47,7 @@ function makeJob(job){
   const box=node("article","job-card");
   const top=node("div","job-top"),titleBox=node("div");
   titleBox.append(node("h3","job-title",job.title),node("p","job-school",job.organisation));
-  const right=node("span","job-score",job.sponsorshipFinding==="sponsorship_request_option"?"خيار طلب الرعاية":"مراجعة 7 ديسمبر");
+  const right=node("span","job-score",job.sponsorshipFinding==="sponsorship_request_option"?"خيار طلب الرعاية":job.sponsorshipFinding==="role_ad_considers_international_sponsorship"?"دراسة رعاية دولية":"مراجعة 7 ديسمبر");
   top.append(titleBox,right);box.append(top);
   const badges=node("div","job-badges");
   const statusClass=job.sponsorship==="excluded"?"bad":job.sponsorship==="conditional"?"attention":"warn";
@@ -54,8 +55,12 @@ function makeJob(job){
   if(job.subjectFit==="english_not_listed")badges.append(node("span","bad","الإنجليزية غير مدرجة"));
   if(job.sponsorshipFinding==="insufficient_hours_for_aewv")badges.append(node("span","bad","الساعات لا تكفي لتأشيرة AEWV"));
   if(job.sponsorshipFinding==="existing_work_rights_requested")badges.append(node("span","attention","حق عمل نيوزيلندي مطلوب"));
+  if(job.religiousRequirement)badges.append(node("span","bad","شرط التزام ديني شخصي معلن"));
+  if(job.sponsorshipFinding==="role_ad_considers_international_sponsorship")badges.append(node("span","attention","الإعلان يذكر إمكان دراسة رعاية دولية"));
   box.append(badges,node("div","job-source","المصدر: "+job.source+" · أول ظهور بالسجل: "+archiveDate(job.firstSeenAt)));
   if(job.deadline)box.append(node("div","job-deadline",deadlineLabel(job.deadline)));
+  if(job.listingStatus==="posting_listed_employer_appointment_unverified")
+    box.append(node("p","audit-grade","نُشر في منصة وظائف؛ لا يوجد تأكيد مستقل بأن الوظيفة ما زالت متاحة لدى صاحب العمل."));
   const evidence=node("p","audit-evidence",job.evidenceSummary||"لا يوجد دليل كافٍ على رعاية هذه الوظيفة.");
   const status=node("p","audit-grade","دليل المراجعة: "+(reviewLabels[job.reviewStatus]||"غير محسوم")+" · 7 ديسمبر 2026");
   const note=node("div","audit-detail");note.append(evidence,status);
@@ -65,11 +70,19 @@ function makeJob(job){
     proof.href=link;proof.target="_blank";proof.rel="noopener noreferrer";note.append(proof);
   }
   if(safeHref(job.pathwaySource)){
-    const policy=node("a","review-link","سياسة المسار الحكومي — ليست تعهدًا لهذه الوظيفة ↗");
+    const policy=node("a","review-link",job.religiousRequirement?"اشتراطات صاحب العمل الدينية والمهنية ↗":"سياسة المسار الحكومي — ليست تعهدًا لهذه الوظيفة ↗");
     policy.href=job.pathwaySource;policy.target="_blank";policy.rel="noopener noreferrer";note.append(policy);
+  }
+  if(job.religiousRequirement){
+    const condition=node("p","religious-gate","شرط أهلية مستقل: يجب استيفاء متطلبات اعتناق/ممارسة المعتقدات المسيحية المحددة من جهة العمل والمشاركة في التربية الدينية. لا تستنتج أهلية أي متقدم دون دليل.");
+    note.append(condition);
   }
   box.append(note);
   const actions=node("div","job-actions");
+  if(safeHref(job.officialApplyUrl)){
+    const official=node("a","","بوابة التوظيف الأصلية — تحقق من الشاغر ↗");
+    official.href=job.officialApplyUrl;official.target="_blank";official.rel="noopener noreferrer";actions.append(official);
+  }
   const original=node("a","","فتح الإعلان الأصلي ↗");
   original.href=safeHref(job.url)||"#";original.target="_blank";original.rel="noopener noreferrer";
   const keep=node("button",Object.hasOwn(saved,job.key)?"saved":"","");
@@ -80,6 +93,25 @@ function makeJob(job){
   });
   actions.append(original,keep);box.append(actions);
   return box;
+}
+function renderPathways(paths){
+  const root=el("sponsor-pathways");if(!root)return;
+  root.replaceChildren();
+  const allowed=new Set(["cent","ntgovernment","ntchristian"]);
+  for(const p of paths){
+    if(!p||!allowed.has(p.id))continue;
+    const card=node("article","path-card");
+    const label=p.kind==="approved_sponsor_confirmed_by_employer"?"جهة تؤكد اعتمادها لرعاية التأشيرات":
+      p.kind==="school_discretion_policy"?"سياسة حكومية: قرار كل مدرسة منفصل":
+      "إعلانات مدرسية تذكر دراسة الرعاية";
+    card.append(node("span","path-type",label),node("h3","",p.name),node("p","",p.note));
+    const urls=node("div","path-links");
+    for(const [caption,url] of [["المصدر الرسمي ↗",p.source],["مسار التوظيف ↗",p.application]]){
+      if(!safeHref(url))continue;
+      const a=node("a","",caption);a.href=url;a.target="_blank";a.rel="noopener noreferrer";urls.append(a);
+    }
+    card.append(urls);root.append(card);
+  }
 }
 function renderSaved(){
   const records=jobs.filter(j=>Object.hasOwn(saved,j.key));
@@ -113,9 +145,10 @@ function render(){
   else if(el("sort").value==="deadline")shown.sort((a,b)=>
     (a.deadline||"9999").localeCompare(b.deadline||"9999")||b.firstSeenAt-a.firstSeenAt);
   else if(el("sort").value==="review")shown.sort((a,b)=>{
-    const rank=j=>j.sponsorshipFinding==="sponsorship_request_option"?0:
-      j.sponsorship==="excluded"||j.subjectFit==="english_not_listed"?3:
-      j.sponsorshipFinding==="insufficient_hours_for_aewv"?2:1;
+    const rank=j=>j.sponsorshipFinding==="role_ad_considers_international_sponsorship"?0:
+      j.sponsorshipFinding==="sponsorship_request_option"?1:
+      j.sponsorship==="excluded"||j.subjectFit==="english_not_listed"?4:
+      j.sponsorshipFinding==="insufficient_hours_for_aewv"?3:2;
     return rank(a)-rank(b)||(a.deadline||"9999").localeCompare(b.deadline||"9999")||b.firstSeenAt-a.firstSeenAt;
   });
   else shown.sort((a,b)=>b.firstSeenAt-a.firstSeenAt);
@@ -145,7 +178,10 @@ async function start(){
     el("nz-count").textContent=String(jobs.filter(x=>x.state==="NZ").length);
     el("verified").textContent=String(jobs.filter(x=>x.sponsorship==="verified").length);
     el("review-total").textContent=String(audit.reviewedRecords);
-    el("request-total").textContent=String(jobs.filter(x=>x.sponsorshipFinding==="sponsorship_request_option").length);
+    el("request-total").textContent=String(jobs.filter(x=>x.sponsorship==="conditional").length);
+    el("role-conditional-total").textContent=String(jobs.filter(x=>x.sponsorshipFinding==="role_ad_considers_international_sponsorship").length);
+    el("approved-employers-total").textContent=String(audit.confirmedApprovedSponsorEmployers);
+    renderPathways(audit.employerPaths||[]);
     el("excluded-total").textContent=String(jobs.filter(x=>x.sponsorship==="excluded").length);
     el("mismatch-total").textContent=String(jobs.filter(x=>x.subjectFit==="english_not_listed").length);
     loadSaved();render();

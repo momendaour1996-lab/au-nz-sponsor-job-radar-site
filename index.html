@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="./site.css">
 </head>
 <body>
-<div class="top-note" role="status"><span class="mini-dot"></span>تدقيق أدلة 7 ديسمبر 2026 — الأرشيف ليس فحصًا حيًا، ولا يرسل تنبيهات أو طلبات</div>
+<div class="top-note" role="status"><span class="mini-dot"></span>تحديث أدلة الرعاية 7 ديسمبر 2026 — لا متابعة حية أو تنبيهات أو تقديم تلقائي</div>
 <header class="masthead wrap">
   <div class="brand">
     <div class="logo" aria-hidden="true">◎</div>
     <div><span class="brand-eyebrow">AUSTRALIA & NEW ZEALAND</span><h1>AU + NZ <em>JOB RADAR</em></h1></div>
   </div>
-  <a class="source-link" href="https://github.com/momendaour1996-lab/au-nz-sponsor-job-radar" target="_blank" rel="noopener noreferrer">المشروع على GitHub ↗</a>
+  <a class="source-link" href="https://github.com/momendaour1996-lab/au-nz-sponsor-job-radar-site" target="_blank" rel="noopener noreferrer">المشروع على GitHub ↗</a>
 </header>
 <main class="wrap">
   <section class="hero">
@@ -28,18 +28,27 @@
     <div class="hero-visual" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><span class="radar-center"></span><span class="scan"></span><i class="p p1"></i><i class="p p2"></i><i class="p p3"></i></div>
   </section>
   <section class="metrics" aria-label="إحصاءات أرشيف الوظائف">
-    <div class="metric"><span class="metric-label">الوظائف المؤرشفة</span><strong id="total">—</strong><span>إعلانات في النسخة المحفوظة</span></div>
+    <div class="metric"><span class="metric-label">إعلانات الوظائف المدرجة</span><strong id="total">—</strong><span>63 من الأرشيف + 2 إعلان أحدث</span></div>
     <div class="metric"><span class="metric-label">إعلانات أستراليا</span><strong id="au-count">—</strong><span>ولايات وإعلانات وطنية</span></div>
     <div class="metric"><span class="metric-label">إعلانات نيوزيلندا</span><strong id="nz-count">—</strong><span>فرص مؤرشفة</span></div>
-    <div class="metric metric-highlight"><span class="metric-label">رعاية تأشيرة مثبتة</span><strong id="verified">—</strong><span>تحتاج دليلًا فرديًا من صاحب العمل</span></div>
+    <div class="metric metric-highlight"><span class="metric-label">عروض رعاية فردية مؤكدة</span><strong id="verified">—</strong><span>قرارات التأشيرة والقبول غير مضمونة</span></div>
   </section>
   <section class="audit-strip" aria-label="نتائج تدقيق أدلة السبونسر">
     <div><span class="audit-mark">✓</span><b>مراجعة <span id="review-total">—</span> سجلًا</b><small>قراءة مباشرة أو فهرس/بوابة محدودة، والتفصيل داخل كل بطاقة</small></div>
     <div class="audit-indicators">
-      <span><b id="request-total">—</b> خيار طلب رعاية، وليس موافقة</span>
+      <span><b id="request-total">—</b> إعلانات تذكر طلب/دراسة الرعاية</span>
+      <span><b id="role-conditional-total">—</b> إعلانات مدرسية تسمح بدراسة رعاية دولية</span>
+      <span><b id="approved-employers-total">—</b> جهة تعلن اعتمادها سبونسر
       <span><b id="excluded-total">—</b> شرط جنسية/إقامة مستبعد</span>
       <span><b id="mismatch-total">—</b> وظائف لا تدرج الإنجليزية</span>
     </div>
+  </section>
+  <section class="verified-programs" aria-label="مسارات رعاية قائمة على إعلانات الجهات الرسمية">
+    <div class="section-heading">
+      <div><span class="label">OFFICIAL EMPLOYER SPONSORSHIP PATHWAYS</span><h2>مسارات الرعاية المدعومة بالمصادر</h2>
+      <p>التحقق هنا يخص إعلان الجهة عن برنامج رعاية، لا عرض تأشيرة أو قبولًا شخصيًا في أي وظيفة.</p></div>
+    </div>
+    <div id="sponsor-pathways" class="path-grid"></div>
   </section>
   <div class="content-grid">
     <section class="results" aria-label="نتائج وظائف تدريس الإنجليزية">
@@ -48,8 +57,8 @@
         <label class="search-box" for="query"><span aria-hidden="true">⌕</span><input id="query" type="search" autocomplete="off" placeholder="ابحث عن وظيفة أو مدرسة أو جهة توظيف..."></label>
         <div class="filter-row">
           <label>المنطقة<select id="location"><option value="">كل المناطق</option><option value="AU">أستراليا — وطني</option><option value="NSW">نيو ساوث ويلز</option><option value="VIC">فيكتوريا</option><option value="QLD">كوينزلاند</option><option value="SA">جنوب أستراليا</option><option value="WA">أستراليا الغربية</option><option value="NT">الإقليم الشمالي</option><option value="TAS">تسمانيا</option><option value="ACT">كانبرا</option><option value="NZ">نيوزيلندا</option></select></label>
-          <label>الرعاية<select id="sponsor"><option value="">كل الحالات</option><option value="verified">موثقة بدليل فردي</option><option value="conditional">يمكن طلب الرعاية — دون ضمان</option><option value="unknown">غير مثبتة</option><option value="excluded">لا ينطبق شرط الأهلية</option></select></label>
-          <label>مطابقة الإنجليزية<select id="fit"><option value="english_confirmed">إنجليزي مدرج (60)</option><option value="">جميع الوظائف (63)</option><option value="english_not_listed">إنجليزي غير مدرج (3)</option></select></label>
+          <label>الرعاية<select id="sponsor"><option value="">كل الحالات</option><option value="verified">موثقة بدليل فردي</option><option value="conditional">طلب/دراسة رعاية — غير مضمونة</option><option value="unknown">غير مثبتة</option><option value="excluded">لا ينطبق شرط الأهلية</option></select></label>
+          <label>مطابقة الإنجليزية<select id="fit"><option value="english_confirmed">إنجليزي مدرج (62)</option><option value="">جميع الوظائف (65)</option><option value="english_not_listed">إنجليزي غير مدرج (3)</option></select></label>
           <label>الترتيب<select id="sort"><option value="review">الأولوية حسب الدليل والموعد</option><option value="new">آخر اكتشاف مسجل</option><option value="deadline">الموعد المعلن الأقرب</option><option value="az">الوظيفة أبجديًا</option></select></label>
         </div>
       </div>
@@ -68,8 +77,8 @@
       <section class="side-panel safety-panel">
         <div class="aside-symbol">✓</div><span class="label">SPONSORSHIP VERIFICATION</span><h2>تحقق قبل التقديم</h2>
         <p>تأكد من قبول المتقدم المقيم خارج أستراليا، ومن تصريح الرعاية للوظيفة نفسها، وشروط التسجيل معلمًا.</p>
-        <div class="safe-row"><span class="status-point"></span>0 وظائف مثبتة الرعاية؛ وجود سياسة حكومية لا يثبت موافقة مدرسة فردية.</div>
-        <p class="side-hint">سؤال «هل تحتاج رعاية؟» في TCE5223 يقبل الإفصاح عن الحاجة للرعاية، لكنه ليس وعدًا بإصدارها.</p>
+        <div class="safe-row"><span class="status-point"></span>0 عروض رعاية فردية مؤكدة. جهة واحدة تعلن رسميًا أنها سبونسر معتمد؛ وإعلان جهة معتمدة لا يضمن رعاية أي وظيفة.</div>
+        <p class="side-hint">TCE5223 يتيح الإفصاح عن الحاجة للرعاية. كما أن إعلانات NT Christian Schools تقول «قد تُدرس الرعاية» وتشترط معتقدات وممارسات دينية شخصية. لا يجوز اعتبار أيٍّ منها قبولًا أو ضمانًا.</p>
         <a class="outline-link" href="https://teachintheterritory.nt.gov.au/jobs/apply-overseas" target="_blank" rel="noopener noreferrer">NT — بعض المدارس قد ترعى معلمي الخارج ↗</a>
         <a class="outline-link" href="https://teach.qld.gov.au/ready-to-apply/eligibility-to-apply/international-teachers" target="_blank" rel="noopener noreferrer">QLD — شروط المعلمين الدوليين ↗</a>
         <a class="outline-link" href="https://www.immigration.govt.nz/visas/accredited-employer-work-visa/" target="_blank" rel="noopener noreferrer">NZ — شروط تأشيرة AEWV ↗</a>

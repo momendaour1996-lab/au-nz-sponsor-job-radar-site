@@ -19,3 +19,18 @@
 .filter-row label{min-width:0}
 @media(max-width:980px){.filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-strip{align-items:stretch;flex-direction:column}}
 @media(max-width:720px){.filter-row label:last-child{grid-column:auto}.audit-strip{margin:0 0 22px;padding:13px}.audit-strip small{margin-right:0}.audit-indicators span{flex:1 1 145px}.job-top{align-items:flex-start}.job-score{min-width:72px;font-size:9px}}
+
+/* Employer pathways are separate evidence, not a sponsorship guarantee for any vacancy. */
+.verified-programs{margin:0 0 31px}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.path-card{background:#fff;border:1px solid #d1e6e3;border-radius:13px;padding:20px 18px;display:flex;flex-direction:column;box-shadow:0 3px 12px #163b5308}
+.path-card:first-child{background:linear-gradient(145deg,#eefaf6,#fff);border-color:#95ccc2}
+.path-card h3{font-size:14px;line-height:1.55;margin:11px 0 8px;color:#143d49}
+.path-card p{font-size:11px;color:#53727a;line-height:1.95;margin:0 0 13px;flex:1}
+.path-type{display:inline-block;align-self:flex-start;border:1px solid #d3e6e4;border-radius:50px;padding:4px 8px;font-size:9px;color:#267873;font-weight:800;line-height:1.6}
+.path-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:9px;border-top:1px solid #deebe8}
+.path-links a{font-size:10px;font-weight:850;color:#186d71;text-underline-offset:3px;text-decoration:underline}
+.religious-gate{border-right:3px solid #b77149;background:#fff5ea;padding:10px 13px;margin:12px 0 1px;color:#794f2a;border-radius:5px;font-size:11px;line-height:1.85}
+.audit-indicators{gap:6px}
+@media(max-width:960px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.path-grid{grid-template-columns:1fr}.path-card{padding:16px}.verified-programs{margin-bottom:22px}}
