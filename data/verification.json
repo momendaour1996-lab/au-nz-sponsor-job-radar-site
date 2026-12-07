@@ -38,7 +38,20 @@
       "kind": "approved_sponsor_confirmed_by_employer",
       "source": "https://www.ceont.catholic.edu.au/employment/sponsored-visa-sponsorship-pathways/",
       "application": "https://www.ceont.catholic.edu.au/employment/teachnt-in-catholic-schools/",
-      "note": "Catholic Education NT explicitly states it is an approved visa sponsor, welcomes overseas teacher applications, and offers sponsorship for eligible roles under criteria for 482/494/186. It does not certify sponsorship for any particular open English job."
+      "note": "Catholic Education NT explicitly states it is an approved visa sponsor, welcomes overseas teacher applications, and offers sponsorship for eligible roles under criteria for 482/494/186. It does not certify sponsorship for any particular open English job. يوجد إعلان مستقل بتاريخ إغلاق 4 يناير 2027 لـSecondary Teacher كمسار عام لمرشحي التدريس، دون تأكيد تخصص الإنجليزية. الإعلان يذكر مؤهل Primary Education رغم أن العنوان Secondary Teacher؛ ونموذج Register Your Interest يشترط تأشيرة عمل سارية رغم إعلان مسار السبونسر. الأهلية تحتاج توضيحًا من الجهة.",
+      "currentTeachingAdvert": {
+        "url": "https://teacherson.net/vacancy/160026-secondary-teacher-catholic-education-northern-territory",
+        "title": "Secondary Teacher — recruitment pool (all secondary subjects unspecified)",
+        "deadline": "2027-01-04",
+        "visaWording": "Visa sponsorship may be considered for suitably qualified and experienced international applicants",
+        "EnglishExplicitlyListed": false,
+        "eligibilityContradiction": "Advert describes secondary-teacher talent pool but its About You criterion says 'Hold a recognised teaching qualification in Primary Education'; eligibility for a Secondary English Teacher is not demonstrated by this advert alone.",
+        "recordType": "employer_recruitment_pool_not_an_english_vacancy"
+      },
+      "expressionOfInterestConflict": {
+        "url": "https://www.ceont.catholic.edu.au/employment/register-your-interest/",
+        "note": "The sponsor pathway page says CENT may sponsor qualified overseas applicants, while its Register Your Interest form says overseas applicants must already hold a valid Australian working visa. This process inconsistency is unresolved; do not mark an offshore application as automatically eligible."
+      }
     },
     {
       "id": "ntgovernment",
@@ -54,7 +67,15 @@
       "kind": "role_ad_conditional_sponsorship",
       "source": "https://www.ntchristianschools.com.au/careers/",
       "application": "https://jobs.ntchristianschools.com.au/",
-      "note": "The two English teacher advertisements say visa sponsorship may be considered for international applicants. Employer policy includes compulsory personal Christian belief and practice requirements; availability remains to be independently confirmed."
+      "note": "The two English teacher advertisements say visa sponsorship may be considered for international applicants. Employer policy includes compulsory personal Christian belief and practice requirements; availability remains to be independently confirmed. بفحص صفحة الوظائف الرسمية يوم 7 ديسمبر لم يظهر مسمى الوظيفتين في القائمة العامة، رغم استمرار ظهور إعلانيهما في Teachers On Net. لا يُستنتج من ذلك أن الشاغرين أُغلقا."
     }
-  ]
+  ],
+  "latestEmployerBoardCheckAt": "2026-12-07",
+  "newGeneralSecondaryTalentPoolFound": 1,
+  "generalSecondaryTalentPoolSubjectEnglishConfirmed": false,
+  "talentPoolDeadline": "2027-01-04",
+  "officialBoardNotListedRoleCount": 2,
+  "sponsorshipProcessConflict": "Catholic Education NT official visa sponsorship pathway welcomes overseas candidates, but Register Your Interest page says overseas applicants must hold valid Australian working visa. Both claims retained; no inferred eligibility.",
+  "employerBoardDirectSource": "https://jobs.ntchristianschools.com.au/",
+  "roleStatusQualification": "Employer listing absence in one publicly accessible board snapshot does not prove that the job is closed; job board advertisements remain visible, but employer availability is unconfirmed."
 }

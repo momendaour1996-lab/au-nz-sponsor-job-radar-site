@@ -6,5 +6,6 @@
   "alertsActive": false,
   "source": "63 original public archived jobs plus two 2027 NT school job-board postings reviewed 7 Dec 2026. No live monitoring.",
   "newVacanciesReviewedAt": "2026-12-07",
-  "newVacanciesFromPublisher": 2
+  "newVacanciesFromPublisher": 2,
+  "currentEmployerBoardSnapshotDate": "2026-12-07"
 }
