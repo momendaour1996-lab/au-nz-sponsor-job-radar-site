@@ -78,8 +78,15 @@ test("Queensland role fit and NZ AEWV short hours remain clearly labeled",()=>{
 test("all unverified advertiser source statuses remain explicit; no claims of current opening",()=>{
   assert.ok(jobs.filter(j=>j.reviewStatus==="indexed_only").length===22);
   assert.ok(jobs.filter(j=>j.reviewStatus==="portal_limited").length===9);
+  assert.equal(jobs.filter(j=>j.officialBoardStatus==="not_listed_in_current_public_index").length,2);
   assert.ok(jobs.filter(j=>j.reviewStatus==="school_posting_on_job_board")
-    .every(j=>j.listingStatus==="posting_listed_employer_appointment_unverified"));
+    .every(j=>j.listingStatus==="job_board_ad_visible_but_not_on_employer_public_index"));
+  assert.ok(jobs.filter(j=>j.officialBoardStatus==="not_listed_in_current_public_index")
+    .every(j=>j.officialBoardCheckedAt==="2026-12-07"
+      &&j.officialBoardEvidenceUrl==="https://jobs.ntchristianschools.com.au/"
+      &&j.evidenceSummary.includes("لا يُعد هذا دليلًا على إغلاق الوظيفة")));
+  assert.ok(script.includes("official-board-warning"));
+  assert.equal(review.officialBoardNotListedRoleCount,2);
   assert.ok(script.includes("الوظيفة ما زالت متاحة"));
 });
 test("HTML filters, displayed count, and source link are up to date",()=>{
@@ -103,4 +110,36 @@ test("no monitoring, personal data, forged applicant communication, or automatic
   assert.ok(jobs.every(j=>/^https:\/\//.test(j.url)&&/^https:\/\//.test(j.reviewSource)));
   assert.ok(jobs.every(j=>!Object.hasOwn(j,"email")&&!Object.hasOwn(j,"passport")&&!Object.hasOwn(j,"token")));
   for(const j of jobs)if(j.deadline)assert.match(j.deadline,/^20\d\d-\d\d-\d\d$/);
+});
+
+test("CENT secondary teacher role is separate from English jobs and its contradictions are visible",()=>{
+  assert.equal(jobs.length,65);
+  const cent=review.employerPaths.find(p=>p.id==="cent");
+  assert.ok(cent);
+  assert.equal(cent.currentTeachingAdvert.url,"https://teacherson.net/vacancy/160026-secondary-teacher-catholic-education-northern-territory");
+  assert.equal(cent.currentTeachingAdvert.deadline,"2027-01-04");
+  assert.equal(cent.currentTeachingAdvert.EnglishExplicitlyListed,false);
+  assert.equal(cent.currentTeachingAdvert.recordType,"employer_recruitment_pool_not_an_english_vacancy");
+  assert.ok(cent.currentTeachingAdvert.eligibilityContradiction.includes("Primary Education"));
+  assert.ok(cent.expressionOfInterestConflict.note.includes("valid Australian working visa"));
+  assert.match(cent.expressionOfInterestConflict.url,/\/register-your-interest\//);
+  assert.equal(review.newGeneralSecondaryTalentPoolFound,1);
+  assert.equal(review.generalSecondaryTalentPoolSubjectEnglishConfirmed,false);
+  assert.equal(review.confirmedApprovedSponsorEmployers,1);
+  assert.equal(jobs.filter(j=>j.sponsorship==="verified").length,0);
+  assert.ok(script.includes("path-current-role"));
+  assert.ok(script.includes("eligibility-warning"));
+  assert.ok(!jobs.some(j=>j.url===cent.currentTeachingAdvert.url));
+});
+test("none of the NT Christian School roles has falsely been called closed or confirmed open",()=>{
+  const nt=jobs.filter(j=>j.sponsorshipFinding==="role_ad_considers_international_sponsorship");
+  assert.equal(nt.length,2);
+  assert.equal(review.latestEmployerBoardCheckAt,"2026-12-07");
+  assert.equal(review.officialBoardNotListedRoleCount,2);
+  assert.ok(nt.every(j=>j.officialBoardStatus==="not_listed_in_current_public_index"));
+  assert.ok(nt.every(j=>j.sponsorship==="conditional"));
+  assert.ok(nt.every(j=>j.deadline==="2027-02-25"));
+  assert.ok(!nt.some(j=>j.sponsorship==="excluded"||j.sponsorship==="verified"));
+  assert.ok(nt.every(j=>!Object.hasOwn(j,"statusClosed")&&!Object.hasOwn(j,"statusOpen")));
+  assert.equal(meta.liveMonitoring,false);
 });
