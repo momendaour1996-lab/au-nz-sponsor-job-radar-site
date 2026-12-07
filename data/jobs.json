@@ -1211,14 +1211,17 @@
     "subjectFit": "english_confirmed",
     "deadline": "2027-02-25",
     "reviewSource": "https://teacherson.net/vacancy/157770-secondary-english-and-hass-2027-marrara-christian-college-marrara",
-    "evidenceSummary": "الإعلان المنشور باسم المدرسة يقول إن رعاية تأشيرة المتقدم الدولي قد تُدرَس. الوظيفة إنجليزي وHaSS بدوام كامل. شرط مهني ديني معلن: القدرة على تدريس التربية الدينية وممارسة معتقدات NT Christian Schools وتجسيدها شخصيًا. لم يتأكد استمرار الشاغر على بوابة صاحب العمل؛ الرعاية والقبول غير مضمونين.",
+    "evidenceSummary": "الإعلان المنشور باسم المدرسة يقول إن رعاية تأشيرة المتقدم الدولي قد تُدرَس. الوظيفة إنجليزي وHaSS بدوام كامل. شرط مهني ديني معلن: القدرة على تدريس التربية الدينية وممارسة معتقدات NT Christian Schools وتجسيدها شخصيًا. لم يتأكد استمرار الشاغر على بوابة صاحب العمل؛ الرعاية والقبول غير مضمونين. تحديث 7 ديسمبر: الإعلان ظاهر في Teachers On Net، لكن المسمّى الدقيق غير مدرج في قائمة وظائف NT Christian Schools الحالية؛ يُرجى إعادة التحقق قبل التقديم، ولا يُعد هذا دليلًا على إغلاق الوظيفة.",
     "pathwaySource": "https://www.ntchristianschools.com.au/careers/",
-    "priority": "review_sponsorship_first",
+    "priority": "verify_employer_current_opening_first",
     "religiousRequirement": "Employer expressly requires personal adherence to NT Christian Schools' Christian beliefs and ability to teach religious education and participate in religious observances.",
     "officialApplyUrl": "https://jobs.ntchristianschools.com.au/",
-    "listingStatus": "posting_listed_employer_appointment_unverified",
+    "listingStatus": "job_board_ad_visible_but_not_on_employer_public_index",
     "country": "Australia",
-    "sponsorshipEvidenceLevel": "conditional_role_ad"
+    "sponsorshipEvidenceLevel": "conditional_role_ad",
+    "officialBoardCheckedAt": "2026-12-07",
+    "officialBoardStatus": "not_listed_in_current_public_index",
+    "officialBoardEvidenceUrl": "https://jobs.ntchristianschools.com.au/"
   },
   {
     "key": "NT|https://teacherson.net/vacancy/157867-secondary-english-teacher-nhulunbuy-christian-school-nhulunbuy",
@@ -1235,13 +1238,16 @@
     "subjectFit": "english_confirmed",
     "deadline": "2027-02-25",
     "reviewSource": "https://teacherson.net/vacancy/157867-secondary-english-teacher-nhulunbuy-christian-school-nhulunbuy",
-    "evidenceSummary": "الإعلان المنشور باسم المدرسة يقول إن رعاية المتقدم الدولي قد تُدرَس، ويصف وظيفة إنجليزي ثانوي بدوام كامل. يشترط التدريس من منظور مسيحي والمشاركة في الشعائر وتجسيد معتقدات NT Christian Schools. استمرار الشاغر في بوابة صاحب العمل لم يتأكد؛ ليست موافقة على رعاية تأشيرة.",
+    "evidenceSummary": "الإعلان المنشور باسم المدرسة يقول إن رعاية المتقدم الدولي قد تُدرَس، ويصف وظيفة إنجليزي ثانوي بدوام كامل. يشترط التدريس من منظور مسيحي والمشاركة في الشعائر وتجسيد معتقدات NT Christian Schools. استمرار الشاغر في بوابة صاحب العمل لم يتأكد؛ ليست موافقة على رعاية تأشيرة. تحديث 7 ديسمبر: الإعلان ظاهر في Teachers On Net، لكن المسمّى الدقيق غير مدرج في قائمة وظائف NT Christian Schools الحالية؛ يُرجى إعادة التحقق قبل التقديم، ولا يُعد هذا دليلًا على إغلاق الوظيفة.",
     "pathwaySource": "https://www.ntchristianschools.com.au/careers/",
-    "priority": "review_sponsorship_first",
+    "priority": "verify_employer_current_opening_first",
     "religiousRequirement": "Employer expressly requires personal adherence to NT Christian Schools' Christian beliefs and ability to teach religious education and participate in religious observances.",
     "officialApplyUrl": "https://jobs.ntchristianschools.com.au/",
-    "listingStatus": "posting_listed_employer_appointment_unverified",
+    "listingStatus": "job_board_ad_visible_but_not_on_employer_public_index",
     "country": "Australia",
-    "sponsorshipEvidenceLevel": "conditional_role_ad"
+    "sponsorshipEvidenceLevel": "conditional_role_ad",
+    "officialBoardCheckedAt": "2026-12-07",
+    "officialBoardStatus": "not_listed_in_current_public_index",
+    "officialBoardEvidenceUrl": "https://jobs.ntchristianschools.com.au/"
   }
 ]
