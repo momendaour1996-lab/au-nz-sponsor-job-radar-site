@@ -41,3 +41,7 @@ Verified 7 December 2026. Original public archive and its audited dataset remain
 - **Quality:** Automated pure logic tests check two-page 71-row retrieval, bounded cursors, stalled/malformed pagination failures, English-only subject matching, sponsorship and regional filters, stale scanner status, and absence of unauthorized device activation. Existing 13 role-evidence regression tests are retained, and the CI workflow now validates the real live client ES module. Review the GitHub workflow run and actual Opera Neon rendering before marking the release PASS.
 
 **Remaining HOLD:** iPhone/Opera Web Push delivery, complete primary-source coverage, independently hosted backend, role-specific sponsorship for the individual offshore English teacher, closed/expired vacancy verification, and controlled end-to-end portal application.
+
+## 7 Dec 2026 — notification registration honesty (frontend only)
+
+The old live frontend printed an unqualified **"مفعّل"** once the legacy backend said a device registration was enabled. This does not prove that the currently running browser has OS permission, holds an active PushManager subscription, or received any notification. The public view now distinguishes *server registration* from *actual device delivery*, checks browser notification permission only by read-only property access, and states that real delivery remains unverified. No subscription was created, reactivated, modified, tested or canceled; no original monitoring/cron/backend was touched.
