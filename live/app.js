@@ -61,7 +61,15 @@ function showSettings(v){
  $("excludeTerms").value=(v.excludeTerms||[]).join(", ");
  document.querySelectorAll("#stateChoices input").forEach(x=>x.checked=(v.stateFilter||[]).includes(x.value));
 }
-function stateUI(){put("pushState",active?"مفعّل":"غير مفعّل");$("savePrefs").disabled=!active||busy;$("testPush").disabled=!active||busy;$("disablePush").disabled=!active||busy;$("enablePush").disabled=busy;}
+function stateUI(){
+ const permission=typeof Notification==="undefined"?"unsupported":Notification.permission;
+ put("pushState",active?
+   permission==="granted"?"مسجّل بالخادم — وصول الإشعار غير مُتحقّق":
+   "مسجّل بالخادم — الإذن غير جاهز":
+   "غير مسجّل بالخادم لهذا المتصفح");
+ $("savePrefs").disabled=!active||busy;$("testPush").disabled=!active||busy;
+ $("disablePush").disabled=!active||busy;$("enablePush").disabled=busy;
+}
 function renderJobs(){
  const list=filterJobs(jobs,{
   term:$("search").value,sponsor:$("sponsorFilter").value,
@@ -193,7 +201,7 @@ async function init(){
  $("testPush").addEventListener("click",testPush);
  $("disablePush").addEventListener("click",disable);
  await load();
- if(device.registered){try{const prior=await accountCall("radar:getDevice");showSettings(prior);active=!!prior.enabled;if(active)feedback("هذا الجهاز مسجل للتنبيهات. جرّب إشعارًا فعليًا للتأكد من وصوله.");}catch(e){feedback("لم أتحقق من حالة الاشتراك السابق: "+e.message,true);}}
+ if(device.registered){try{const prior=await accountCall("radar:getDevice");showSettings(prior);active=!!prior.enabled;if(active)feedback("يتذكر الخادم اشتراكًا لهذا المعرّف، لكن وصول التنبيهات إلى الجهاز غير مثبت. لا يُعدّ تسجيل الخادم تأكيدًا لوصول إشعار.");}catch(e){feedback("لم أتحقق من حالة الاشتراك السابق: "+e.message,true);}}
  else feedback("لم يُفعّل هذا الجهاز بعد. اضغط تفعيل الإشعارات واسمح بها من المتصفح.");
  stateUI();
  setInterval(()=>{if(document.visibilityState==="visible")load();},60000);

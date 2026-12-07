@@ -91,7 +91,7 @@ test("live page explicitly scopes counts and labels notifications as unverified"
  assert.match(html,/id="loadedScope"/);
  assert.match(html,/option value="signals" selected/);
  assert.match(html,/id="englishOnly" checked/);
- assert.match(html,/type="module" src="\.\/app\.js\?v=6"/);
+ assert.match(html,/type="module" src="\.\/app\.js\?v=7"/);
  assert.match(html,/href="\.\/styles\.css\?v=6"/);
  assert.match(html,/id="includeUnknown"/);
  assert.doesNotMatch(html,/id="includeUnknown" checked/);
@@ -122,4 +122,16 @@ test("zero matching sponsor jobs receives truthful explanation and a non-mutatin
  assert.match(script,/archive\.href="\.\.\/"/);
  assert.match(script,/if\(s\.lastError&&!yes\)/);
  assert.doesNotMatch(script,/if\(s\.lastError\)block\.append/);
+});
+
+test("a prior push registration never falsely declares real device delivery",()=>{
+ assert.match(script,/function stateUI\(\)/);
+ assert.match(script,/Notification\.permission/);
+ assert.match(script,/مسجّل بالخادم — وصول الإشعار غير مُتحقّق/);
+ assert.match(script,/مسجّل بالخادم — الإذن غير جاهز/);
+ assert.match(script,/لا يُعدّ تسجيل الخادم تأكيدًا لوصول إشعار/);
+ assert.match(html,/تسجيل الخادم لا يثبت وصول إشعار فعلي/);
+ assert.doesNotMatch(script,/active\?"مفعّل":"غير مفعّل"/);
+ assert.match(script,/\$\("enablePush"\)\.addEventListener\("click",enable\)/);
+ assert.doesNotMatch(script,/await\s+enable\(\)/);
 });
