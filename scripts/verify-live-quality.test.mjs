@@ -135,3 +135,23 @@ test("a prior push registration never falsely declares real device delivery",()=
  assert.match(script,/\$\("enablePush"\)\.addEventListener\("click",enable\)/);
  assert.doesNotMatch(script,/await\s+enable\(\)/);
 });
+
+test("the browser and independent site share source-scanner role precision fixtures",()=>{
+ const examples=[
+  ["Secondary English Teacher",true],["Senior School EAL/D Teacher",true],
+  ["English / Humanities Teacher",true],["Primary English Teacher",false],
+  ["Primary and Secondary English Teacher",true],["Secondary Humanities Teacher",false],
+  ["Secondary Mathematics Teacher",false],["English tutor",false],
+  ["Kindergarten English Teacher",false],["English Teacher Aide",false],
+  ["ESL Teacher",true],["EAL Teacher",true]
+ ];
+ for(const [title,expected] of examples)
+   assert.equal(englishSecondaryMatch({title}),expected,title);
+});
+test("mixed Primary and Secondary English survives both strict live and independent filters",()=>{
+ const roles=[mk("Primary and Secondary English Teacher","conditional"),
+              mk("Primary English Teacher","conditional"),
+              mk("Secondary Humanities Teacher","conditional")];
+ assert.deepEqual(filterJobs(roles,{englishOnly:true,sponsor:"signals"}).map(x=>x.title),
+   ["Primary and Secondary English Teacher"]);
+});
