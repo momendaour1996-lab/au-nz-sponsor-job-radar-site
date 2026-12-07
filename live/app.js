@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const regions=["QLD","NSW","VIC","SA","WA","NT","TAS","ACT","AU","NZ"];
 const label={verified:"رعاية مثبتة بالنص، ليست موافقة فردية",conditional:"رعاية مشروطة وغير مضمونة",unknown:"السبونسر غير مثبت",excluded:"غير مؤهل/مستبعد"};
 const STORE="au-nz-radar-gh-live-device-v1";
-let jobs=[],health=[],cursor=null,more=false,device=null,active=false,busy=false,legacy=false;
+let jobs=[],health=[],cursor=null,more=false,device=null,active=false,busy=false,legacy=true;
 async function call(path,args={},kind="query"){
  const res=await fetch(API+"/api/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path,args,format:"json"}),cache:"no-store",signal:AbortSignal.timeout(16000)});
  if(!res.ok)throw Error("HTTP "+res.status);
@@ -19,7 +19,7 @@ function ago(t){if(!t)return"غير متاح";const m=Math.max(0,Math.floor((Dat
 function elem(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;}
 function url(raw){try{let x=new URL(raw);return x.protocol==="https:"&&!x.username&&!x.password?x.href:null}catch{return null;}}
 function feedback(msg,bad=false,id="pushMessage"){put(id,msg);$(id).classList.toggle("error",bad);}
-function myDevice(){try{let v=JSON.parse(localStorage.getItem(STORE)||"null");if(v&&v.id&&v.secret)return v;v={id:crypto.randomUUID(),secret:crypto.randomUUID()};localStorage.setItem(STORE,JSON.stringify(v));return v}catch{return{id:crypto.randomUUID(),secret:crypto.randomUUID()}}}
+function myDevice(){try{let v=JSON.parse(localStorage.getItem(STORE)||"null");if(v&&v.id&&v.secret)return v;v={id:crypto.randomUUID(),secret:crypto.randomUUID(),registered:false};localStorage.setItem(STORE,JSON.stringify(v));return v}catch{return{id:crypto.randomUUID(),secret:crypto.randomUUID(),registered:false}}}
 function accountArgs(){return legacy?{deviceId:device.id}:{deviceId:device.id,deviceSecret:device.secret};}
 async function accountCall(path,extras={},kind="query"){
  try{return await call(path,{...accountArgs(),...extras},kind);}
@@ -129,7 +129,7 @@ async function enable(){
   const data=sub.toJSON();
   const r=await accountCall("radar:registerDevice",{endpoint:sub.endpoint,p256dh:data.keys?.p256dh||"",auth:data.keys?.auth||"",...selected()},"mutation");
   if(!r.ok)throw Error(r.reason||"رفض الخادم تسجيل الاشتراك");
-  active=true;feedback("تم تسجيل هذا الجهاز في الرادار. اضغط اختبار الإشعار ثم تحقق من وصوله فعليًا.");
+  active=true;device.registered=true;try{localStorage.setItem(STORE,JSON.stringify(device));}catch{}feedback("تم تسجيل هذا الجهاز في الرادار. اضغط اختبار الإشعار ثم تحقق من وصوله فعليًا.");
  }catch(e){feedback(String(e.message||e),true);}finally{busy=false;stateUI();}
 }
 async function savePrefs(){
@@ -144,7 +144,7 @@ async function testPush(){
 }
 async function disable(){
  if(!active||busy)return;busy=true;stateUI();
- try{const r=await accountCall("radar:setPreferences",{enabled:false,...selected()},"mutation");if(r)active=false;feedback(r?"تم تعطيل تنبيهات هذا الجهاز.":"تعذر إيقاف التنبيهات.",!r);}
+ try{const r=await accountCall("radar:setPreferences",{enabled:false,...selected()},"mutation");if(r){active=false;device.registered=false;try{localStorage.setItem(STORE,JSON.stringify(device));}catch{}}feedback(r?"تم تعطيل تنبيهات هذا الجهاز.":"تعذر إيقاف التنبيهات.",!r);}
  catch(e){feedback(e.message,true);}finally{busy=false;stateUI();}
 }
 async function init(){
@@ -157,9 +157,10 @@ async function init(){
  $("savePrefs").addEventListener("click",savePrefs);
  $("testPush").addEventListener("click",testPush);
  $("disablePush").addEventListener("click",disable);
- const [a]=await Promise.allSettled([accountCall("radar:getDevice"),load()]);
- if(a.status==="fulfilled"){showSettings(a.value);active=!!a.value.enabled;stateUI();if(active)feedback("هذا الجهاز مسجل للتنبيهات. جرّب إشعارًا فعليًا للتأكد من وصوله.");}
- else feedback("لم أتمكن من قراءة اشتراك هذا الجهاز: "+a.reason?.message,true);
+ await load();
+ if(device.registered){try{const prior=await accountCall("radar:getDevice");showSettings(prior);active=!!prior.enabled;if(active)feedback("هذا الجهاز مسجل للتنبيهات. جرّب إشعارًا فعليًا للتأكد من وصوله.");}catch(e){feedback("لم أتحقق من حالة الاشتراك السابق: "+e.message,true);}}
+ else feedback("لم يُفعّل هذا الجهاز بعد. اضغط تفعيل الإشعارات واسمح بها من المتصفح.");
+ stateUI();
  setInterval(()=>{if(document.visibilityState==="visible")load();},60000);
 }
 document.addEventListener("DOMContentLoaded",init);
